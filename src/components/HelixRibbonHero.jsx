@@ -505,13 +505,12 @@ export default function HelixRibbonHero({
         img.style.height = px(h);
         el.style.width = px(w);
         el.style.opacity = String(Math.min(1, t * 3));
-        img.style.filter = k > 0.01 ? 'blur(' + (k * 7).toFixed(2) + 'px)' : '';
         el.style.transform =
-          'translate(' +
+          'translate3d(' +
           px(x) +
           ',' +
           px(y) +
-          ') perspective(' +
+          ',0) perspective(' +
           px(L.persp) +
           ') rotateX(' +
           (k * 16).toFixed(2) +

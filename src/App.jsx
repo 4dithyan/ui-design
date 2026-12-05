@@ -80,9 +80,141 @@ const METRICS = [
   { count: 40, decimals: 0, suffix: '+', label: 'Global Brands' },
 ];
 
+const PROMISES = [
+  {
+    num: '01',
+    title: 'Free homepage concept first',
+    desc: 'We design your homepage concept in 2–3 working days before you commit. Like the direction? Then we kick off.',
+  },
+  {
+    num: '02',
+    title: '90+ mobile speed, guaranteed',
+    desc: 'Every launch is engineered for 90+ mobile PageSpeed and Core Web Vitals, because slow sites lose both customers and rankings.',
+  },
+  {
+    num: '03',
+    title: '3 months of free post-launch care',
+    desc: 'Updates, backups, and up to 5 small content or layout tweaks a month—included free for 3 months after launch.',
+  },
+];
+
+const PROCESS_STEPS = [
+  {
+    step: '01',
+    phaseLabel: 'PHASE 01 OF 04',
+    title: 'Discover',
+    subtitle: 'Understanding Your Vision',
+    desc: 'We dive deep into your goals, audience, and market. Before writing any code or drawing designs, we ensure complete clarity on what will make your project successful.',
+    deliverables: [
+      'Goal alignment & timeline',
+      'Customer & market research',
+      'Feature & project planning',
+      'Clear roadmap & scope',
+    ],
+  },
+  {
+    step: '02',
+    phaseLabel: 'PHASE 02 OF 04',
+    title: 'Design',
+    subtitle: 'Crafting The Experience',
+    desc: 'We design a conversion-focused homepage concept in 2–3 days and refine the full UI/UX system so every screen feels intuitive, modern, and unmistakably yours.',
+    deliverables: [
+      'Free homepage concept preview',
+      'Mobile-first UI/UX wireframes',
+      'Visual identity & design system',
+      'Interactive prototype review',
+    ],
+  },
+  {
+    step: '03',
+    phaseLabel: 'PHASE 03 OF 04',
+    title: 'Build',
+    subtitle: 'Precision Development',
+    desc: 'We engineer fast, clean, SEO-ready code with 90+ mobile PageSpeed, seamless CMS editing, and smart automations that save your team hours every week.',
+    deliverables: [
+      '90+ PageSpeed-ready build',
+      'Technical SEO & schema markup',
+      'Forms, analytics & CRM sync',
+      'Cross-device QA testing',
+    ],
+  },
+  {
+    step: '04',
+    phaseLabel: 'PHASE 04 OF 04',
+    title: 'Grow',
+    subtitle: 'Driving Real Results',
+    desc: 'Launch is just the beginning. We submit your site to search engines, monitor performance, and support your team with 3 months of free post-launch care.',
+    deliverables: [
+      'Search Console & sitemap setup',
+      '3 months free updates & backups',
+      'Conversion & speed monitoring',
+      'Ongoing growth & SEO support',
+    ],
+  },
+];
+
+const PHILOSOPHY_PILLARS = [
+  { label: 'Founded On', value: 'Design Excellence & Quality Craft' },
+  { label: 'Approach', value: 'Clear, Goal-Driven Strategy' },
+  { label: 'Delivery', value: 'Hands-On Dedicated Support' },
+];
+
+const COMMITMENTS = [
+  {
+    num: '01',
+    title: 'Your Business Goals Come First',
+    desc: 'We don’t push unnecessary complexity. Every decision is focused on turning visitors into paying customers and increasing your revenue.',
+  },
+  {
+    num: '02',
+    title: 'Effortless for Your Customers',
+    desc: 'A website should be intuitive and pleasurable to browse. We create smooth, clear journeys where your customers find what they need in seconds.',
+  },
+  {
+    num: '03',
+    title: 'Built to Last & Easy to Manage',
+    desc: 'No fragile setups or frustrating headaches. Everything is crafted cleanly so your team can easily update content and scale without stress.',
+  },
+  {
+    num: '04',
+    title: 'Design That Actually Gets Seen',
+    desc: 'A gorgeous website is only valuable when people find it. We bake top-tier search visibility and marketing readiness directly into your launch.',
+  },
+  {
+    num: '05',
+    title: 'Smart Automation to Save You Time',
+    desc: 'Practical technology that works for you: we set up automated assistants that answer inquiries, qualify leads, and save your team hours every week.',
+  },
+];
+
+const FAQS = [
+  {
+    q: 'Is the free homepage concept really free?',
+    a: 'Yes. Share a few details about your business and we design a custom homepage preview in 2–3 working days. You only pay an advance if you love the direction and want to proceed.',
+  },
+  {
+    q: 'How long does it take to build a website?',
+    a: 'Most business websites launch in 2–3 weeks. Larger custom web applications, e-commerce stores, or full brand systems typically take 3–5 weeks depending on scope.',
+  },
+  {
+    q: 'Will my website be set up to rank on Google?',
+    a: 'Yes. Clean semantic HTML, proper heading hierarchy, metadata, schema markup, XML sitemaps, and Google Search Console setup are included with every build—never an upsell.',
+  },
+  {
+    q: 'Can I update text and images myself after launch?',
+    a: 'Absolutely. We build with clean, intuitive editing workflows so your team can update prices, photos, and pages in minutes without waiting on a developer.',
+  },
+  {
+    q: 'Do you redesign existing websites without losing Google rankings?',
+    a: 'Yes. We audit your existing URLs, preserve high-performing pages, and set up proper 301 redirects and metadata mapping so your search equity stays intact.',
+  },
+];
+
 export default function App() {
   const [formStatus, setFormStatus] = useState('');
   const [isIsland, setIsIsland] = useState(false);
+  const [openFaq, setOpenFaq] = useState(0);
+  const [activePhase, setActivePhase] = useState(0);
 
   useEffect(() => {
     const lenis = new Lenis({
@@ -247,6 +379,18 @@ export default function App() {
       />
 
       <main>
+        <section className="ribbon-intro-section" id="services">
+          <div className="container">
+            <div className="section-header reveal-up">
+              <span className="section-eyebrow">What We Do</span>
+              <h2 className="section-title">Websites, SEO &amp; digital systems built to convert.</h2>
+              <p className="section-desc">
+                Every project starts with one question: what should this website get people to do? Then we build it to do exactly that.
+              </p>
+            </div>
+          </div>
+        </section>
+
         <section className="marquee-section" id="marquee" aria-label="Core capabilities">
           <div className="marquee-track">
             {[0, 1].map((dup) => (
@@ -259,6 +403,83 @@ export default function App() {
                 <span>Brand Strategy</span><span className="m-dot">&bull;</span>
               </div>
             ))}
+          </div>
+        </section>
+
+        <section className="philosophy-section" id="philosophy">
+          <div className="container">
+            <div className="philosophy-grid">
+              <div className="philosophy-left reveal-up">
+                <span className="section-eyebrow">Studio Philosophy</span>
+                <h2 className="section-title">Thoughtfully designed. Intentionally built.</h2>
+                <p className="philosophy-lead">
+                  At Growvity, we combine world-class design, modern web development, digital marketing, and smart automation to build websites and products that genuinely help your business grow.
+                </p>
+                <p className="philosophy-body">
+                  We work as your dedicated creative partner. Rather than confusing you with technical jargon or handing off designs that don&apos;t convert, our team takes care of the entire process from start to finish—delivering an experience that looks stunning, works effortlessly on every device, and delivers tangible business results.
+                </p>
+
+                <div className="philosophy-pillars">
+                  {PHILOSOPHY_PILLARS.map((pillar) => (
+                    <div key={pillar.label} className="pillar-item">
+                      <span className="pillar-label">{pillar.label}</span>
+                      <span className="pillar-value">{pillar.value}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="philosophy-cta-box">
+                  <p>
+                    <strong>Ready to collaborate?</strong> We partner with a curated selection of clients each quarter to give your vision our complete, undivided attention.
+                  </p>
+                  <a href="#contact" className="btn btn-sky">
+                    <span>Start a Project</span>
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M3.333 8h9.334M8.667 4l4 4-4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+
+              <div className="philosophy-right reveal-up" style={{ '--delay': '100ms' }}>
+                <div className="commitments-header">
+                  <span className="commitments-badge">The Studio Standard</span>
+                  <h3>Five Core Commitments</h3>
+                </div>
+                <div className="commitments-list">
+                  {COMMITMENTS.map((item) => (
+                    <div key={item.num} className="commitment-card">
+                      <span className="commitment-num">{item.num}</span>
+                      <div>
+                        <h4>{item.title}</h4>
+                        <p>{item.desc}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="promises-section" id="promises">
+          <div className="container">
+            <div className="section-header reveal-up">
+              <span className="section-eyebrow">The Growvity Promise</span>
+              <h2 className="section-title">Three promises, in writing.</h2>
+              <p className="section-desc">
+                The usual worries about hiring a digital agency, answered before you sign anything.
+              </p>
+            </div>
+            <div className="promises-grid">
+              {PROMISES.map((item, idx) => (
+                <div key={item.num} className="promise-card reveal-up" style={{ '--delay': `${idx * 80}ms` }}>
+                  <span className="promise-num">{item.num}</span>
+                  <h3 className="promise-title">{item.title}</h3>
+                  <p className="promise-desc">{item.desc}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -278,6 +499,88 @@ export default function App() {
                   <div className="result-label">{m.label}</div>
                 </div>
               ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="process-section" id="process">
+          <div className="container">
+            <div className="section-header reveal-up">
+              <span className="section-eyebrow">Our Process</span>
+              <h2 className="section-title">How We Work Together.</h2>
+              <p className="section-desc">
+                A transparent, collaborative four-step journey designed to turn your ideas into a high-performing digital product with complete clarity at every stage.
+              </p>
+            </div>
+
+            <div className="process-tabs" role="tablist" aria-label="Project phases">
+              {PROCESS_STEPS.map((item, idx) => {
+                const isActive = activePhase === idx;
+                return (
+                  <button
+                    key={item.step}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    className={`process-tab${isActive ? ' is-active' : ''}`}
+                    onClick={() => setActivePhase(idx)}
+                  >
+                    <span className="process-tab-step">{item.step}</span>
+                    <span className="process-tab-text">
+                      <strong>{item.title}</strong>
+                      <small>{item.subtitle}</small>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="process-detail-card reveal-up" role="tabpanel">
+              <div className="process-detail-main">
+                <span className="process-phase-badge">
+                  {PROCESS_STEPS[activePhase].phaseLabel} · {PROCESS_STEPS[activePhase].subtitle}
+                </span>
+                <h3 className="process-detail-title">{PROCESS_STEPS[activePhase].title}</h3>
+                <p className="process-detail-desc">{PROCESS_STEPS[activePhase].desc}</p>
+              </div>
+              <div className="process-detail-deliverables">
+                <span className="deliverables-label">What You Receive</span>
+                <ul>
+                  {PROCESS_STEPS[activePhase].deliverables.map((d) => (
+                    <li key={d}>{d}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="faq-section" id="faq">
+          <div className="container">
+            <div className="section-header reveal-up">
+              <span className="section-eyebrow">FAQ</span>
+              <h2 className="section-title">Questions business owners ask us.</h2>
+            </div>
+            <div className="faq-list">
+              {FAQS.map((item, idx) => {
+                const isOpen = openFaq === idx;
+                return (
+                  <div key={item.q} className={`faq-item reveal-up${isOpen ? ' is-open' : ''}`} style={{ '--delay': `${idx * 50}ms` }}>
+                    <button
+                      type="button"
+                      className="faq-trigger"
+                      aria-expanded={isOpen}
+                      onClick={() => setOpenFaq(isOpen ? -1 : idx)}
+                    >
+                      <span>{item.q}</span>
+                      <span className="faq-icon" aria-hidden="true">{isOpen ? '−' : '+'}</span>
+                    </button>
+                    <div className="faq-panel" hidden={!isOpen}>
+                      <p>{item.a}</p>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </section>
