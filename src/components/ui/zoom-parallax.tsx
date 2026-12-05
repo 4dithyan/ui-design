@@ -44,6 +44,7 @@ export function ZoomParallax({ images }: ZoomParallaxProps) {
 								<img
 									src={src || '/placeholder.svg'}
 									alt={alt || `Parallax image ${index + 1}`}
+									decoding="async"
 									className="zoom-parallax-img"
 								/>
 							</div>

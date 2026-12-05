@@ -1930,6 +1930,7 @@ a {
   top: 0;
   height: 100vh;
   overflow: hidden;
+  contain: layout style paint;
 }
 
 .zoom-parallax-item {
@@ -1940,6 +1941,8 @@ a {
   width: 100%;
   align-items: center;
   justify-content: center;
+  will-change: transform;
+  transform: translateZ(0);
 }
 
 .zoom-parallax-box {
@@ -1948,7 +1951,6 @@ a {
   width: 25vw;
   border-radius: 12px;
   overflow: hidden;
-  box-shadow: var(--shadow-lg);
 }
 
 .zoom-parallax-img {

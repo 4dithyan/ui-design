@@ -250,10 +250,9 @@ export default function App() {
 
   useEffect(() => {
     const lenis = new Lenis({
-      lerp: 0.085,
+      lerp: 0.1,
       smoothWheel: true,
-      syncTouch: true,
-      touchMultiplier: 1.35,
+      syncTouch: false,
     });
     let rafId = 0;
     const raf = (time) => {
