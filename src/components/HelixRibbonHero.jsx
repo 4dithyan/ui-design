@@ -652,7 +652,7 @@ export default function HelixRibbonHero({
           'Interactive motion & micro-interactions',
         ],
         ctaText: 'Start your website',
-        image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80',
+        image: '/services/card-01.webp',
       },
       {
         title: 'E-commerce & Shopify',
@@ -667,7 +667,7 @@ export default function HelixRibbonHero({
           'Performance & mobile speed optimization',
         ],
         ctaText: 'Build your store',
-        image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1200&q=80',
+        image: '/services/card-02.webp',
       },
       {
         title: 'Mobile Applications',
@@ -682,7 +682,7 @@ export default function HelixRibbonHero({
           'Analytics & crash-reporting setup',
         ],
         ctaText: 'Launch your app',
-        image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1200&q=80',
+        image: '/services/card-03.webp',
       },
       {
         title: 'Digital Marketing & Advertising',
@@ -697,7 +697,7 @@ export default function HelixRibbonHero({
           'Weekly ROI & CPA optimization',
         ],
         ctaText: 'Scale your ads',
-        image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
+        image: '/services/card-04.webp',
       },
       {
         title: 'SEO, GEO & Search Visibility',
@@ -712,7 +712,7 @@ export default function HelixRibbonHero({
           'Authority backlink & local SEO strategy',
         ],
         ctaText: 'Boost your rankings',
-        image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80',
+        image: '/services/card-05.webp',
       },
       {
         title: 'AI Agents & Automation',
@@ -727,7 +727,7 @@ export default function HelixRibbonHero({
           'Human-in-the-loop monitoring & guardrails',
         ],
         ctaText: 'Automate your workflow',
-        image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80',
+        image: '/services/card-06.webp',
       },
     ],
     []
