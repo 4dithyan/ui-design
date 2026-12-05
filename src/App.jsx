@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import Lenis from 'lenis';
 import HelixRibbonHero from './components/HelixRibbonHero.jsx';
 import RandomLetterSwap from './components/RandomLetterSwap.jsx';
 
@@ -82,6 +83,25 @@ const METRICS = [
 export default function App() {
   const [formStatus, setFormStatus] = useState('');
   const [isIsland, setIsIsland] = useState(false);
+
+  useEffect(() => {
+    const lenis = new Lenis({
+      lerp: 0.085,
+      smoothWheel: true,
+      syncTouch: true,
+      touchMultiplier: 1.35,
+    });
+    let rafId = 0;
+    const raf = (time) => {
+      lenis.raf(time);
+      rafId = requestAnimationFrame(raf);
+    };
+    rafId = requestAnimationFrame(raf);
+    return () => {
+      cancelAnimationFrame(rafId);
+      lenis.destroy();
+    };
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setIsIsland(window.scrollY > 36);
