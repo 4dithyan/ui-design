@@ -2,6 +2,38 @@ import { useEffect, useState } from 'react';
 import Lenis from 'lenis';
 import HelixRibbonHero from './components/HelixRibbonHero.jsx';
 import RandomLetterSwap from './components/RandomLetterSwap.jsx';
+import { ZoomParallax } from './components/ui/zoom-parallax.tsx';
+
+const PARALLAX_IMAGES = [
+  {
+    src: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80',
+    alt: 'Custom web development and clean code',
+  },
+  {
+    src: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80',
+    alt: 'Analytics dashboard and conversion metrics',
+  },
+  {
+    src: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
+    alt: 'Data visualization and growth tracking',
+  },
+  {
+    src: 'https://images.unsplash.com/photo-1522542550221-31fd19575a2d?auto=format&fit=crop&w=1200&q=80',
+    alt: 'UI/UX design and prototyping',
+  },
+  {
+    src: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1200&q=80',
+    alt: 'Responsive web interfaces',
+  },
+  {
+    src: 'https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=1200&q=80',
+    alt: 'Brand identity and digital craft',
+  },
+  {
+    src: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80',
+    alt: 'Modern architectural precision',
+  },
+];
 
 const SERVICES = [
   {
@@ -501,6 +533,19 @@ export default function App() {
               ))}
             </div>
           </div>
+        </section>
+
+        <section className="showcase-section" id="showcase">
+          <div className="container">
+            <div className="section-header reveal-up" style={{ marginBottom: '2rem' }}>
+              <span className="section-eyebrow">Selected Craft</span>
+              <h2 className="section-title">Digital experiences built to stand out.</h2>
+              <p className="section-desc">
+                Scroll through a glimpse of the interfaces, systems, and brand worlds we engineer for ambitious teams.
+              </p>
+            </div>
+          </div>
+          <ZoomParallax images={PARALLAX_IMAGES} />
         </section>
 
         <section className="process-section" id="process">

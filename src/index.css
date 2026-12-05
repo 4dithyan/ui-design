@@ -28,7 +28,7 @@ body {
   background-color: var(--bg);
   color: var(--navy);
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -1912,4 +1912,89 @@ a {
   .process-detail-card {
     padding: 24px;
   }
+}
+
+/* Showcase / Zoom Parallax Section */
+.showcase-section {
+  padding: 96px 0 0;
+  background-color: var(--bg);
+}
+
+.zoom-parallax-container {
+  position: relative;
+  height: 300vh;
+}
+
+.zoom-parallax-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.zoom-parallax-item {
+  position: absolute;
+  top: 0;
+  display: flex;
+  height: 100%;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+}
+
+.zoom-parallax-box {
+  position: relative;
+  height: 25vh;
+  width: 25vw;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.zoom-parallax-img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.zoom-parallax-item--1 .zoom-parallax-box {
+  top: -30vh;
+  left: 5vw;
+  height: 30vh;
+  width: 35vw;
+}
+
+.zoom-parallax-item--2 .zoom-parallax-box {
+  top: -10vh;
+  left: -25vw;
+  height: 45vh;
+  width: 20vw;
+}
+
+.zoom-parallax-item--3 .zoom-parallax-box {
+  left: 27.5vw;
+  height: 25vh;
+  width: 25vw;
+}
+
+.zoom-parallax-item--4 .zoom-parallax-box {
+  top: 27.5vh;
+  left: 5vw;
+  height: 25vh;
+  width: 20vw;
+}
+
+.zoom-parallax-item--5 .zoom-parallax-box {
+  top: 27.5vh;
+  left: -22.5vw;
+  height: 25vh;
+  width: 30vw;
+}
+
+.zoom-parallax-item--6 .zoom-parallax-box {
+  top: 22.5vh;
+  left: 25vw;
+  height: 15vh;
+  width: 15vw;
 }
