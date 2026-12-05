@@ -94,7 +94,8 @@ const CSS = [
   '.hrh-scene{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}',
   '.hrh-screw,.hrh-group{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d}',
   '.hrh-slice{position:absolute;left:0;top:0;transform-origin:0 0;background-repeat:no-repeat;backface-visibility:hidden}',
-  ".hrh-line{position:absolute;left:0;top:0;white-space:nowrap;font-family:Anton,Impact,'Arial Narrow',sans-serif;font-weight:400;line-height:1;letter-spacing:-0.005em;text-transform:uppercase}",
+  ".hrh-line{position:absolute;left:0;top:0;white-space:nowrap;font-family:Anton,Impact,'Arial Narrow',sans-serif;font-weight:400;line-height:1;letter-spacing:-0.005em;text-transform:uppercase;color:#002846}",
+  '.hrh-line-sky .hrh-ch:last-child{color:#5eb2f2}',
   '.hrh-ch{display:inline-block}',
   '.hrh-port{position:absolute;left:0;top:0;overflow:visible;background:transparent}',
   '.hrh-root:not([data-ready=true]) .hrh-view,.hrh-root:not([data-ready=true]) .hrh-count,.hrh-root:not([data-ready=true]) .hrh-fade{visibility:hidden}',
@@ -154,6 +155,7 @@ export default function HelixRibbonHero({
   background = '#002846',
   foreground = '#f8fbfe',
   autoPlay = false,
+  showNav = true,
   fontHref = FONT_HREF,
   className,
 }) {
@@ -309,18 +311,19 @@ export default function HelixRibbonHero({
       const base = 0.925;
       const lead1 = l1.querySelector('[data-lead]');
       const o2 = lead1 ? lead1.offsetWidth / 100 : 0.5;
+      const indent = o2 * 0.52;
       const pw = cap;
-      const gap = 0.01;
-      const lg = cap * 0.14;
-      const bw = Math.max(w1 / 100, o2 + pw + gap + w2 / 100);
+      const gap = 0.02;
+      const lg = cap * 0.1;
+      const bw = Math.max(w1 / 100, indent + pw + gap + w2 / 100);
       const bh = cap * 2 + lg;
       const f = Math.min(
-        ((mobile ? 0.9 : 0.8) * W) / bw,
-        ((mobile ? 0.36 : 0.47) * H) / bh
+        ((mobile ? 0.88 : 0.66) * W) / bw,
+        ((mobile ? 0.36 : 0.43) * H) / bh
       );
       const capH = cap * f;
-      const left = -(bw * f) / 2 + (mobile ? 0 : W * 0.015);
-      const topY = H * (mobile ? -0.08 : -0.06) - (bh * f) / 2;
+      const left = -(bw * f) / 2;
+      const topY = -H * (mobile ? 0.06 : 0.04) - (bh * f) / 2;
       const line2Y = topY + capH + lg * f;
 
       const place = (el, x, capTop) => {
@@ -328,11 +331,14 @@ export default function HelixRibbonHero({
         el.dataset.x = String(x / s);
         el.dataset.y = String((capTop - base * f + capH) / s);
       };
-      const portX = left + o2 * f;
-      place(l1, left, topY);
-      place(l2, portX + (pw + gap) * f, line2Y);
-      L.l1x = left;
-      L.l2x = portX + (pw + gap) * f;
+      const l1X = left;
+      const portX = left + indent * f;
+      const l2X = portX + (pw + gap) * f;
+
+      place(l1, l1X, topY);
+      place(l2, l2X, line2Y);
+      L.l1x = l1X;
+      L.l2x = l2X;
       port.style.width = px((pw * f) / s);
       port.style.height = px(capH / s);
       port.dataset.x = String(portX / s);
@@ -340,9 +346,10 @@ export default function HelixRibbonHero({
 
       const ch = countEl.offsetHeight;
       const baseline2 = topY + capH * 2 + lg * f;
+      countEl.style.transform = '';
       if (mobile) {
         countEl.style.left = px(W / 2 + left);
-        countEl.style.top = px(H / 2 + baseline2 + 22);
+        countEl.style.top = px(H / 2 + baseline2 + 20);
       } else {
         countEl.style.left = px(W / 2 + left);
         countEl.style.top = px(H / 2 + baseline2 - ch);
@@ -351,7 +358,8 @@ export default function HelixRibbonHero({
       const cols = mobile ? 2 : 3;
       const gx = mobile ? 12 : Math.round(g * 0.9);
       const gy = mobile ? 22 : Math.round(g * 1.2);
-      const navH = stage.querySelector('.hrh-nav').offsetHeight;
+      const navEl = stage.querySelector('.hrh-nav');
+      const navH = navEl ? navEl.offsetHeight : 64;
       L.cols = cols;
       L.tw = (W - 2 * g - (cols - 1) * gx) / cols;
       L.th = L.tw / 1.5;
@@ -645,7 +653,7 @@ export default function HelixRibbonHero({
                 draggable={false}
               />
             </div>
-            <div ref={l2Ref} className="hrh-line" aria-hidden="true">
+            <div ref={l2Ref} className="hrh-line hrh-line-sky" aria-hidden="true">
               {letters(name, 0.3)}
             </div>
             <div
@@ -706,23 +714,25 @@ export default function HelixRibbonHero({
           <span className="hrh-hint hrh-fade">{scrollHint}</span>
         </div>
 
-        <nav className="hrh-nav hrh-fade" aria-label="Main">
-          <a href="#top" className="hrh-brand">
-            <img src="/LOGO/logo-09.png" alt="" width="24" height="24" />
-            <span>{brand}</span>
-          </a>
-          <div className="hrh-links">
-            {links.map((l, i) => (
-              <React.Fragment key={l.label}>
-                {i > 0 && <span aria-hidden="true">/</span>}
-                <a href={l.href}>{l.label}</a>
-              </React.Fragment>
-            ))}
-          </div>
-          <a href={cta.href} className="hrh-cta-pill">
-            {cta.label}
-          </a>
-        </nav>
+        {showNav && (
+          <nav className="hrh-nav hrh-fade" aria-label="Main">
+            <a href="#top" className="hrh-brand">
+              <img src="/LOGO/logo-09.png" alt="" width="24" height="24" />
+              <span>{brand}</span>
+            </a>
+            <div className="hrh-links">
+              {links.map((l, i) => (
+                <React.Fragment key={l.label}>
+                  {i > 0 && <span aria-hidden="true">/</span>}
+                  <a href={l.href}>{l.label}</a>
+                </React.Fragment>
+              ))}
+            </div>
+            <a href={cta.href} className="hrh-cta-pill">
+              {cta.label}
+            </a>
+          </nav>
+        )}
       </div>
     </section>
   );

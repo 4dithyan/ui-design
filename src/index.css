@@ -65,6 +65,117 @@ a {
   transition: width 0.08s linear;
 }
 
+/* Dynamic Island Sticky Header */
+.di-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 900;
+  display: flex;
+  justify-content: center;
+  padding: 16px 24px;
+  pointer-events: none;
+  transition: padding 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.di-header.is-island {
+  padding: 14px 16px;
+}
+
+.di-inner {
+  pointer-events: auto;
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  border-radius: 9999px;
+  background: transparent;
+  color: #002846;
+  border: 1px solid transparent;
+  transition:
+    max-width 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    padding 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.4s ease,
+    color 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.45s ease;
+}
+
+.di-header.is-island .di-inner {
+  max-width: 760px;
+  padding: 8px 10px 8px 18px;
+  background: rgba(0, 40, 70, 0.88);
+  color: #f8fbfe;
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-color: rgba(186, 221, 239, 0.22);
+  box-shadow: 0 18px 42px rgba(0, 26, 46, 0.28);
+}
+
+.di-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.di-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.di-sep {
+  opacity: 0.45;
+}
+
+.di-cta {
+  padding: 9px 18px;
+  border-radius: 9999px;
+  background: #002846;
+  color: #f8fbfe;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.di-header.is-island .di-cta {
+  background: #5eb2f2;
+  color: #002846;
+}
+
+.di-cta:hover {
+  transform: translateY(-1px);
+  background: #5eb2f2;
+  color: #002846;
+}
+
+@media (max-width: 719px) {
+  .di-nav {
+    display: none;
+  }
+  .di-header {
+    padding: 12px 14px;
+  }
+  .di-header.is-island .di-inner {
+    max-width: 100%;
+    padding: 8px 10px 8px 16px;
+  }
+}
+
 /* Header */
 .site-header {
   position: sticky;

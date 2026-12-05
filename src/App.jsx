@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import HelixRibbonHero from './components/HelixRibbonHero.jsx';
+import RandomLetterSwap from './components/RandomLetterSwap.jsx';
 
 const SERVICES = [
   {
@@ -80,6 +81,14 @@ const METRICS = [
 
 export default function App() {
   const [formStatus, setFormStatus] = useState('');
+  const [isIsland, setIsIsland] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setIsIsland(window.scrollY > 36);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     const revealEls = document.querySelectorAll('.reveal-up, .reveal-scale');
@@ -144,7 +153,35 @@ export default function App() {
 
   return (
     <div id="top">
+      <header className={`di-header${isIsland ? ' is-island' : ''}`}>
+        <div className="di-inner">
+          <a href="#top" className="di-brand" aria-label="Growvity Home">
+            <img src="/LOGO/logo-09.png" alt="Growvity" width="26" height="26" />
+            <span>growvity</span>
+          </a>
+
+          <nav className="di-nav" aria-label="Primary Navigation">
+            <a href="#services" className="di-link">
+              <RandomLetterSwap label="Services" staggerDuration={0.025} />
+            </a>
+            <span className="di-sep" aria-hidden="true">/</span>
+            <a href="#results" className="di-link">
+              <RandomLetterSwap label="Results" staggerDuration={0.025} />
+            </a>
+            <span className="di-sep" aria-hidden="true">/</span>
+            <a href="#contact" className="di-link">
+              <RandomLetterSwap label="Contact" staggerDuration={0.025} />
+            </a>
+          </nav>
+
+          <a href="#contact" className="di-cta">
+            Let&apos;s Talk
+          </a>
+        </div>
+      </header>
+
       <HelixRibbonHero
+        showNav={false}
         background="#f8fbfe"
         foreground="#002846"
         brand="growvity"
