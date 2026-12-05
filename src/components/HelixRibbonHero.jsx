@@ -647,7 +647,7 @@ export default function HelixRibbonHero({
 
   useAnimationFrame((time) => {
     const el = stageRef.current;
-    if (!el || isSteering) return;
+    if (!el || isSteering || window.scrollY > 120) return;
     const t = reduceMotion ? 0 : time;
     rawX.set((0.5 + 0.34 * Math.sin(t / 1700)) * el.clientWidth);
     rawY.set((0.5 + 0.22 * Math.sin(t / 850)) * el.clientHeight);
@@ -694,7 +694,8 @@ export default function HelixRibbonHero({
             pointerEvents: 'none',
             borderRadius: '9999px',
             border: '1.5px solid rgba(94, 178, 242, 0.55)',
-            boxShadow: 'inset 0 1px 14px rgba(255, 255, 255, 0.7), 0 20px 45px rgba(0, 40, 70, 0.14)',
+            boxShadow: 'inset 0 1px 14px rgba(255, 255, 255, 0.7), 0 12px 28px rgba(0, 40, 70, 0.12)',
+            willChange: 'transform',
           }}
         />
         <div ref={viewRef} className="hrh-view">
@@ -710,9 +711,8 @@ export default function HelixRibbonHero({
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              background: 'rgba(248, 251, 254, 0.42)',
-              backdropFilter: 'blur(10px)',
-              WebkitBackdropFilter: 'blur(10px)',
+              background: 'rgba(248, 251, 254, 0.88)',
+              contain: 'layout style paint',
             }}
           >
             <div
