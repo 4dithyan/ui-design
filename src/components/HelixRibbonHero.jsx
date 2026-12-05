@@ -665,27 +665,11 @@ export default function HelixRibbonHero({
 
     const frame = (now) => {
       raf = requestAnimationFrame(frame);
-      const isScrolled = window.scrollY > 40;
+      const isScrolled = window.scrollY > 20;
       const wf = wipeFaceRef.current;
       const box = wipeBoxRef.current;
       const ropeSvg = wipeRopeRef.current?.parentElement;
       const wipeHeader = document.getElementById('wipe-header-overlay');
-      if (isScrolled) {
-        if (wf && wf.style.visibility !== 'hidden') {
-          wf.style.visibility = 'hidden';
-          if (box) box.style.visibility = 'hidden';
-          if (ropeSvg) ropeSvg.style.visibility = 'hidden';
-          if (wipeHeader) wipeHeader.style.visibility = 'hidden';
-        }
-        last = now;
-        return;
-      }
-      if (wf && wf.style.visibility === 'hidden') {
-        wf.style.visibility = 'visible';
-        if (box) box.style.visibility = 'visible';
-        if (ropeSvg) ropeSvg.style.visibility = 'visible';
-        if (wipeHeader) wipeHeader.style.visibility = 'visible';
-      }
       const dtw = Math.min(0.05, (now - last) / 1000) * 0.55;
       last = now;
       const w = stage.clientWidth;
@@ -693,20 +677,45 @@ export default function HelixRibbonHero({
       if (!w || !h) return;
       const { L, p, charm: cs } = wipeGeo(w, h);
       const s = st.s;
-      const t = (now - st.t0) / 1000;
-      const idle = now - st.lastUser > 3200 && !st.drag;
-      let torque = 0;
-      if (!st.drag && idle && t > 1.2) {
-        torque = pumpTorque(s, 0.58);
+
+      if (isScrolled) {
+        // Smoothly sweep the wipe off to the right instead of snapping away
+        if (s.a1 < 0.78) {
+          s.a1 += (0.85 - s.a1) * Math.min(1, (dtw / 0.55) * 9);
+          s.a2 += (s.a1 - s.a2) * 0.25;
+          s.w1 = 0;
+          s.w2 = 0;
+        } else {
+          if (wf && wf.style.visibility !== 'hidden') {
+            wf.style.visibility = 'hidden';
+            if (box) box.style.visibility = 'hidden';
+            if (ropeSvg) ropeSvg.style.visibility = 'hidden';
+            if (wipeHeader) wipeHeader.style.visibility = 'hidden';
+          }
+          return;
+        }
+      } else {
+        if (wf && wf.style.visibility === 'hidden') {
+          wf.style.visibility = 'visible';
+          if (box) box.style.visibility = 'visible';
+          if (ropeSvg) ropeSvg.style.visibility = 'visible';
+          if (wipeHeader) wipeHeader.style.visibility = 'visible';
+        }
+        const t = (now - st.t0) / 1000;
+        const idle = now - st.lastUser > 3200 && !st.drag;
+        let torque = 0;
+        if (!st.drag && idle && t > 1.2) {
+          torque = pumpTorque(s, 0.58);
+        }
+        acc += dtw;
+        let steps = 0;
+        while (acc >= SWING.dt && steps < 40) {
+          stepSwing(s, torque, st.drag ? st.drag.to : null);
+          acc -= SWING.dt;
+          steps++;
+        }
+        if (steps >= 40) acc = 0;
       }
-      acc += dtw;
-      let steps = 0;
-      while (acc >= SWING.dt && steps < 40) {
-        stepSwing(s, torque, st.drag ? st.drag.to : null);
-        acc -= SWING.dt;
-        steps++;
-      }
-      if (steps >= 40) acc = 0;
 
       const a = s.a1;
       const zone = spanOf(p, w * 0.2, h * 0.3, w * 0.8, h * 0.65);
