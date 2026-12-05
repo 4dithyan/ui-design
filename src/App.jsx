@@ -242,35 +242,6 @@ export default function App() {
           </div>
         </section>
 
-        <section className="services-section" id="services">
-          <div className="container">
-            <div className="section-header reveal-up">
-              <span className="section-eyebrow">What We Do</span>
-              <h2 className="section-title">
-                Digital solutions engineered for <span className="text-sky">measurable growth</span>
-              </h2>
-              <p className="section-desc">
-                From search-first architecture to high-converting websites, we build the digital foundation your brand needs to lead.
-              </p>
-            </div>
-
-            <div className="services-grid">
-              {SERVICES.map((service, idx) => (
-                <article key={service.title} className="service-card reveal-up" style={{ '--delay': `${idx * 80}ms` }}>
-                  <div className="service-icon">{service.icon}</div>
-                  <h3>{service.title}</h3>
-                  <p>{service.desc}</p>
-                  <ul className="service-tags">
-                    {service.tags.map((tag) => (
-                      <li key={tag}>{tag}</li>
-                    ))}
-                  </ul>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
         <section className="results-section" id="results">
           <div className="container">
             <div className="results-grid">

@@ -1,6 +1,7 @@
 import React from 'react';
 import BackgroundBoxes from './BackgroundBoxes.jsx';
 import { SWING, stepSwing, rightOfLine, angleFrom, pumpTorque, spanOf, hiddenSide } from './ui/pendulum-wipe-hero';
+import ReadingMorphCard from './ui/reading-morph-card';
 
 /**
  * HelixRibbonHero — 3D helix ribbon scroll-storytelling hero adapted for Growvity.
@@ -634,6 +635,103 @@ export default function HelixRibbonHero({
     []
   );
   const [wipeIdx, setWipeIdx] = React.useState({ light: 0, dark: 0 });
+  const [activeService, setActiveService] = React.useState(null);
+
+  const SERVICE_DETAILS = React.useMemo(
+    () => [
+      {
+        title: 'Website Design & Development',
+        desc: 'High-impact digital flagships built to convert and scale.',
+        fullDesc:
+          'Custom-engineered marketing sites, interactive web applications, and brand flagships crafted for speed, accessibility, and conversion.',
+        deliverables: [
+          'Custom React & Next.js architecture',
+          'Responsive mobile-first UI engineering',
+          '99+ Lighthouse performance optimization',
+          'CMS & headless backend integration',
+          'Interactive motion & micro-interactions',
+        ],
+        ctaText: 'Start your website',
+        image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80',
+      },
+      {
+        title: 'E-commerce & Shopify',
+        desc: 'Frictionless storefronts where aesthetic meets commerce.',
+        fullDesc:
+          'Shopify stores, product pages, storefront customization, shopping experiences, and conversion-focused design.',
+        deliverables: [
+          'Bespoke Shopify theme development',
+          'High-converting checkout & cart flows',
+          'Custom product builder experiences',
+          'Shopify App & ERP integrations',
+          'Performance & mobile speed optimization',
+        ],
+        ctaText: 'Build your store',
+        image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1200&q=80',
+      },
+      {
+        title: 'Mobile Applications',
+        desc: 'Intuitive native & cross-platform apps that empower teams.',
+        fullDesc:
+          'End-to-end iOS and Android applications designed for seamless daily use, offline resilience, and fast iteration.',
+        deliverables: [
+          'iOS & Android cross-platform builds',
+          'Native-feel gesture & animation systems',
+          'Secure auth, push & API synchronization',
+          'App Store & Play Store launch support',
+          'Analytics & crash-reporting setup',
+        ],
+        ctaText: 'Launch your app',
+        image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1200&q=80',
+      },
+      {
+        title: 'Digital Marketing & Advertising',
+        desc: 'Predictable user acquisition fueled by creative precision.',
+        fullDesc:
+          'Data-backed paid search, social campaigns, and conversion funnels engineered for measurable ROI and lower acquisition costs.',
+        deliverables: [
+          'Google & Meta paid acquisition campaigns',
+          'High-converting landing page funnels',
+          'Ad creative testing & copywriting',
+          'Attribution & GA4 conversion tracking',
+          'Weekly ROI & CPA optimization',
+        ],
+        ctaText: 'Scale your ads',
+        image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
+      },
+      {
+        title: 'SEO, GEO & Search Visibility',
+        desc: 'Rank in traditional search and the new era of generative AI answers.',
+        fullDesc:
+          'Technical audits, semantic content strategy, and Generative Engine Optimization (GEO) that put your brand at the top of search and AI results.',
+        deliverables: [
+          'Full technical SEO & schema markup',
+          'GEO optimization for AI search engines',
+          'High-intent keyword & content clusters',
+          'Core Web Vitals & crawl-budget fixes',
+          'Authority backlink & local SEO strategy',
+        ],
+        ctaText: 'Boost your rankings',
+        image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80',
+      },
+      {
+        title: 'AI Agents & Automation',
+        desc: 'Autonomous agents that eliminate manual friction from your business.',
+        fullDesc:
+          'Custom AI assistants, CRM pipelines, and automated workflows tailored to qualify leads, support customers, and scale operations.',
+        deliverables: [
+          'Custom AI chat & lead-qualification agents',
+          'CRM, Slack & email workflow automation',
+          'Internal knowledge-base RAG systems',
+          'API & webhook orchestration pipelines',
+          'Human-in-the-loop monitoring & guardrails',
+        ],
+        ctaText: 'Automate your workflow',
+        image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80',
+      },
+    ],
+    []
+  );
 
   const wipeLive = React.useRef({
     s: { a1: -0.45, w1: 0, a2: -0.45, w2: 0 },
@@ -830,7 +928,14 @@ export default function HelixRibbonHero({
       aria-label={greeting + ' ' + name}
     >
       {fontHref && <link rel="stylesheet" href={fontHref} />}
-      <style>{CSS}</style>
+      <style>{CSS + `
+        .di-header.is-island .di-inner {
+          background: rgba(0, 40, 70, 0.45) !important;
+          backdrop-filter: blur(14px) !important;
+          -webkit-backdrop-filter: blur(14px) !important;
+          border: 1px solid rgba(255, 255, 255, 0.16) !important;
+        }
+      `}</style>
       <div ref={stageRef} className="hrh-stage" style={{ height, width: '100%' }}>
         <BackgroundBoxes stageRef={stageRef} />
         <div ref={viewRef} className="hrh-view" style={{ zIndex: 2 }}>
@@ -1005,29 +1110,160 @@ export default function HelixRibbonHero({
           </span>
         </div>
 
-        <div ref={gridRef} className="hrh-grid">
-          {tiles.map((pr, i) => (
-            <div key={i} className="hrh-card">
-              <div className="hrh-card-img">
-                <img
-                  src={pr.src}
-                  alt={pr.title}
-                  width={720}
-                  height={480}
-                  style={{ maxWidth: 'none' }}
-                  loading="lazy"
-                  draggable={false}
+        <div ref={gridRef} id="services" className="hrh-grid">
+          {tiles.map((pr, i) => {
+            const detail = SERVICE_DETAILS[i % SERVICE_DETAILS.length];
+            return (
+              <div
+                key={i}
+                className="hrh-card"
+                style={{ pointerEvents: 'auto', cursor: 'pointer' }}
+                onClick={() => setActiveService({ ...detail, index: i + 1 })}
+              >
+                <ReadingMorphCard
+                  title={detail.title}
+                  author={`0${i + 1} / 0${tiles.length} — Growvity`}
+                  synopsis={detail.desc}
+                  resumeLabel="View Service"
+                  onResume={() => setActiveService({ ...detail, index: i + 1 })}
+                  scenes={[{ src: detail.image, alt: detail.title }]}
+                  stats={[]}
+                  width="100%"
+                  height="100%"
+                  fontHref={null}
                 />
               </div>
-              <div className="hrh-cap" style={{ opacity: 0 }}>
-                <span>{pr.title}</span>
-                <span>
-                  {i + 1}/{tiles.length}
-                </span>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
+
+        {activeService && (
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={activeService.title}
+            onClick={() => setActiveService(null)}
+            style={{
+              position: 'fixed',
+              inset: 0,
+              zIndex: 100,
+              background: 'rgba(0, 26, 46, 0.65)',
+              backdropFilter: 'blur(8px)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              padding: '1.25rem',
+            }}
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              style={{
+                width: 'min(640px, 100%)',
+                background: '#f8fbfe',
+                color: '#002846',
+                borderRadius: '24px',
+                padding: 'clamp(1.5rem, 3vw, 2.25rem)',
+                boxShadow: '0 28px 70px rgba(0, 26, 46, 0.35)',
+                position: 'relative',
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '1rem', marginBottom: '1.5rem' }}>
+                <div style={{ display: 'flex', alignItems: 'baseline', gap: '1.25rem' }}>
+                  <span style={{ fontSize: '1.1rem', fontWeight: 600, color: '#567790' }}>
+                    0{activeService.index}
+                  </span>
+                  <div>
+                    <h3 style={{ margin: 0, fontSize: 'clamp(1.35rem, 2.5vw, 1.75rem)', lineHeight: 1.15, color: '#002846' }}>
+                      {activeService.title}
+                    </h3>
+                    <p style={{ margin: '0.35rem 0 0', fontSize: '0.95rem', color: '#567790' }}>
+                      {activeService.desc}
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  aria-label="Close details"
+                  onClick={() => setActiveService(null)}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.5rem',
+                    border: 'none',
+                    background: 'transparent',
+                    color: '#002846',
+                    cursor: 'pointer',
+                    fontSize: '0.75rem',
+                    fontWeight: 700,
+                    letterSpacing: '0.08em',
+                    padding: 0,
+                  }}
+                >
+                  <span>CLOSE</span>
+                  <span
+                    style={{
+                      width: 34,
+                      height: 34,
+                      borderRadius: '9999px',
+                      border: '1px solid rgba(0, 40, 70, 0.14)',
+                      background: '#fff',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      fontSize: '16px',
+                    }}
+                  >
+                    &times;
+                  </span>
+                </button>
+              </div>
+
+              <p style={{ margin: '0 0 1.5rem', fontSize: '1.05rem', color: '#002846', lineHeight: 1.6 }}>
+                {activeService.fullDesc}
+              </p>
+
+              <div style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#567790', marginBottom: '0.75rem' }}>
+                CORE DELIVERABLES:
+              </div>
+
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem', marginBottom: '1.75rem' }}>
+                {activeService.deliverables.map((item) => (
+                  <span
+                    key={item}
+                    style={{
+                      fontSize: '0.85rem',
+                      fontWeight: 600,
+                      padding: '0.55rem 0.95rem',
+                      borderRadius: '10px',
+                      background: 'rgba(94, 178, 242, 0.12)',
+                      border: '1px solid rgba(94, 178, 242, 0.22)',
+                      color: '#002846',
+                    }}
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+
+              <a
+                href="#contact"
+                onClick={() => setActiveService(null)}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.45rem',
+                  color: '#002846',
+                  fontSize: '0.95rem',
+                  fontWeight: 600,
+                  textDecoration: 'none',
+                }}
+              >
+                <span>{activeService.ctaText}</span>
+                <span aria-hidden="true">&#8599;</span>
+              </a>
+            </div>
+          </div>
+        )}
 
         <div ref={footRef} className="hrh-foot" style={{ zIndex: 1 }}>
           <p className="hrh-bio hrh-fade" style={{ color: '#002846' }}>
