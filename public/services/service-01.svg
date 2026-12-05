@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" width="720" height="480">
+  <rect width="720" height="480" fill="#f8fbfe"/>
+  <rect x="340" y="36" width="340" height="280" rx="18" fill="#002846"/>
+  <rect x="364" y="64" width="180" height="16" rx="8" fill="#5eb2f2"/>
+  <rect x="364" y="96" width="290" height="12" rx="6" fill="#567790" opacity="0.6"/>
+  <rect x="364" y="120" width="240" height="12" rx="6" fill="#567790" opacity="0.4"/>
+  <rect x="364" y="164" width="136" height="120" rx="12" fill="#baddef" opacity="0.22"/>
+  <rect x="516" y="164" width="136" height="120" rx="12" fill="#5eb2f2" opacity="0.28"/>
+  <text x="36" y="440" font-family="Impact, 'Arial Narrow', sans-serif" font-size="112" fill="#002846" letter-spacing="-2">01 WEB</text>
+  <text x="38" y="68" font-family="sans-serif" font-weight="700" font-size="18" fill="#567790" letter-spacing="2">WEBSITE DESIGN &amp; DEV</text>
+</svg>

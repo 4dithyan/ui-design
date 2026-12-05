@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" width="720" height="480">
+  <rect width="720" height="480" fill="#5eb2f2"/>
+  <path d="M 40 320 Q 220 290, 380 180 T 680 60 L 680 340 L 40 340 Z" fill="#002846" opacity="0.88"/>
+  <circle cx="560" cy="110" r="22" fill="#f8fbfe"/>
+  <text x="36" y="440" font-family="Impact, 'Arial Narrow', sans-serif" font-size="104" fill="#002846" letter-spacing="-2">04 GROWTH</text>
+  <text x="38" y="68" font-family="sans-serif" font-weight="700" font-size="18" fill="#002846" letter-spacing="2">DIGITAL MARKETING</text>
+</svg>

@@ -10,18 +10,18 @@ const FONT_HREF =
 const IMG = 'https://kedhar-components.pages.dev/helix-ribbon-hero/';
 
 const DEFAULT_PROJECTS = [
-  { src: IMG + 'client-01.webp', title: 'Groworbis SEO' },
-  { src: IMG + 'client-02.webp', title: 'OOBE Design' },
-  { src: IMG + 'client-03.webp', title: 'Xpress Squad' },
-  { src: IMG + 'client-04.webp', title: 'Deeyam Store' },
-  { src: IMG + 'client-05.webp', title: 'Kootu Platform' },
-  { src: IMG + 'client-06.webp', title: 'FinPulse Web' },
-  { src: IMG + 'client-07.webp', title: 'Verve Commerce' },
-  { src: IMG + 'client-08.webp', title: 'Nova SaaS' },
-  { src: IMG + 'client-09.webp', title: 'Aura Brand' },
-  { src: IMG + 'client-10.webp', title: 'Peak Analytics' },
-  { src: IMG + 'client-11.webp', title: 'Zenith Studio' },
-  { src: IMG + 'client-12.webp', title: 'Orbit Cloud' },
+  { src: '/services/service-01.svg', title: 'Website Design & Development' },
+  { src: '/services/service-02.svg', title: 'E-commerce & Shopify' },
+  { src: '/services/service-03.svg', title: 'Mobile Applications' },
+  { src: '/services/service-04.svg', title: 'Digital Marketing & Advertising' },
+  { src: '/services/service-05.svg', title: 'SEO, GEO & Search Visibility' },
+  { src: '/services/service-06.svg', title: 'AI Agents & Automation' },
+  { src: '/services/service-01.svg', title: 'Website Design & Development' },
+  { src: '/services/service-02.svg', title: 'E-commerce & Shopify' },
+  { src: '/services/service-03.svg', title: 'Mobile Applications' },
+  { src: '/services/service-04.svg', title: 'Digital Marketing & Advertising' },
+  { src: '/services/service-05.svg', title: 'SEO, GEO & Search Visibility' },
+  { src: '/services/service-06.svg', title: 'AI Agents & Automation' },
 ];
 
 const DEFAULT_LINKS = [
@@ -95,11 +95,11 @@ const CSS = [
   '.hrh-slice{position:absolute;left:0;top:0;transform-origin:0 0;background-repeat:no-repeat;backface-visibility:hidden}',
   ".hrh-line{position:absolute;left:0;top:0;white-space:nowrap;font-family:Anton,Impact,'Arial Narrow',sans-serif;font-weight:400;line-height:1;letter-spacing:-0.005em;text-transform:uppercase}",
   '.hrh-ch{display:inline-block}',
-  '.hrh-port{position:absolute;left:0;top:0;overflow:hidden;background:transparent}',
+  '.hrh-port{position:absolute;left:0;top:0;overflow:visible;background:transparent}',
   '.hrh-root:not([data-ready=true]) .hrh-view,.hrh-root:not([data-ready=true]) .hrh-count,.hrh-root:not([data-ready=true]) .hrh-fade{visibility:hidden}',
   '.hrh-root[data-ready=true] .hrh-ch{animation:hrh-rise .7s cubic-bezier(.2,.75,.2,1) both}',
   '.hrh-root[data-ready=true] .hrh-port{animation:hrh-port .8s cubic-bezier(.2,.75,.2,1) .32s both}',
-  '.hrh-port img{width:100%;height:100%;object-fit:contain}',
+  '.hrh-port img{width:100%;height:100%;object-fit:contain;transform:scale(1.85)}',
   '.hrh-root[data-ready=true] .hrh-fade{animation:hrh-fade .7s ease-out .55s both}',
   '.hrh-nav{position:absolute;left:0;right:0;top:0;z-index:6;display:flex;align-items:center;justify-content:space-between;padding:var(--hrh-g);padding-top:calc(var(--hrh-g) * .7);padding-bottom:calc(var(--hrh-g) * .7);background:var(--hrh-bg);font-size:13px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;line-height:1}',
   '.hrh-nav a{color:inherit;text-decoration:none;transition:color .2s ease}',
@@ -107,18 +107,18 @@ const CSS = [
   '.hrh-brand{display:inline-flex;align-items:center;gap:8px}',
   '.hrh-brand img{width:24px;height:24px;object-fit:contain}',
   '.hrh-links{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:.7em;white-space:nowrap}',
-  '.hrh-links span{opacity:.55;color:#baddef}',
-  '.hrh-cta-pill{padding:9px 18px;border-radius:999px;background:#5eb2f2;color:#002846 !important;font-weight:700}',
-  '.hrh-cta-pill:hover{background:#baddef;color:#002846 !important}',
+  '.hrh-links span{opacity:.55;color:#567790}',
+  '.hrh-cta-pill{padding:9px 18px;border-radius:999px;background:#002846;color:#f8fbfe !important;font-weight:700}',
+  '.hrh-cta-pill:hover{background:#5eb2f2;color:#002846 !important}',
   '.hrh-foot{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:var(--hrh-g)}',
-  '.hrh-bio{margin:0;max-width:26em;font-size:clamp(14px,1.3vw,19px);font-weight:600;line-height:1.28;letter-spacing:-0.01em;color:#baddef}',
-  '.hrh-hint{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;line-height:1;white-space:nowrap;color:#5eb2f2}',
-  '.hrh-count{position:absolute;left:0;top:0;z-index:3;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;line-height:1;white-space:nowrap;color:#5eb2f2}',
+  '.hrh-bio{margin:0;max-width:26em;font-size:clamp(14px,1.3vw,19px);font-weight:600;line-height:1.28;letter-spacing:-0.01em;color:#567790}',
+  '.hrh-hint{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;line-height:1;white-space:nowrap;color:#002846}',
+  '.hrh-count{position:absolute;left:0;top:0;z-index:3;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;line-height:1;white-space:nowrap;color:#567790}',
   '.hrh-grid{position:absolute;inset:0;z-index:5;pointer-events:none}',
   '.hrh-card{position:absolute;left:0;top:0;opacity:0}',
-  '.hrh-card-img{position:relative;overflow:hidden;background:#001a2e;border-radius:10px;border:1px solid rgba(186,221,239,0.2)}',
+  '.hrh-card-img{position:relative;overflow:hidden;background:#ffffff;border-radius:10px;border:1px solid rgba(0,40,70,0.12);box-shadow:0 10px 28px rgba(0,40,70,0.08)}',
   '.hrh-card-img img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}',
-  '.hrh-cap{display:flex;justify-content:space-between;padding-top:10px;font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;line-height:1;color:#baddef}',
+  '.hrh-cap{display:flex;justify-content:space-between;padding-top:10px;font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;line-height:1;color:#002846}',
   '@keyframes hrh-rise{from{transform:translateY(60%);filter:blur(12px);opacity:0}60%{opacity:1}to{transform:none;filter:blur(0);opacity:1}}',
   '@keyframes hrh-port{from{clip-path:inset(0 0 100% 0);filter:blur(8px)}to{clip-path:inset(0 0 0 0);filter:blur(0)}}',
   '@keyframes hrh-fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}',
@@ -258,7 +258,7 @@ export default function HelixRibbonHero({
       L.g = g;
 
       const U = Math.max(Math.min(W, H * 1.6), H * 0.62);
-      L.cw = U * (mobile ? 0.52 : 0.4);
+      L.cw = U * (mobile ? 0.42 : 0.4);
       L.ch = L.cw / 1.5;
       L.dTheta = (Math.PI * 2) / HELIX.perTurn;
       L.R = L.cw / L.dTheta;
@@ -308,10 +308,10 @@ export default function HelixRibbonHero({
       const base = 0.925;
       const lead1 = l1.querySelector('[data-lead]');
       const o2 = lead1 ? lead1.offsetWidth / 100 : 0.5;
-      const pw = cap * 0.8;
-      const gap = 0.06;
+      const pw = cap;
+      const gap = -0.08;
       const lg = cap * 0.1;
-      const bw = Math.max(w1 / 100 + gap + pw, o2 + w2 / 100);
+      const bw = Math.max(w1 / 100, o2 + pw + gap + w2 / 100);
       const bh = cap * 2 + lg;
       const f = Math.min(
         ((mobile ? 0.9 : 0.8) * W) / bw,
@@ -320,20 +320,22 @@ export default function HelixRibbonHero({
       const capH = cap * f;
       const left = -(bw * f) / 2 + (mobile ? 0 : W * 0.015);
       const topY = H * (mobile ? -0.08 : -0.06) - (bh * f) / 2;
+      const line2Y = topY + capH + lg * f;
 
       const place = (el, x, capTop) => {
         el.style.fontSize = px(f / s);
         el.dataset.x = String(x / s);
         el.dataset.y = String((capTop - base * f + capH) / s);
       };
+      const portX = left + o2 * f;
       place(l1, left, topY);
-      place(l2, left + o2 * f, topY + capH + lg * f);
+      place(l2, portX + (pw + gap) * f, line2Y);
       L.l1x = left;
-      L.l2x = left + o2 * f;
+      L.l2x = portX + (pw + gap) * f;
       port.style.width = px((pw * f) / s);
       port.style.height = px(capH / s);
-      port.dataset.x = String((left + (w1 / 100 + gap) * f) / s);
-      port.dataset.y = String(topY / s);
+      port.dataset.x = String(portX / s);
+      port.dataset.y = String(line2Y / s);
 
       const ch = countEl.offsetHeight;
       const baseline2 = topY + capH * 2 + lg * f;
@@ -392,7 +394,7 @@ export default function HelixRibbonHero({
         el.style.opacity = calm ? String(out) : hd.gone ? '0' : '1';
       };
       setHead(l1, calm ? 0 : hd.l1 * shift);
-      setHead(port, calm ? 0 : hd.l1 * shift);
+      setHead(port, calm ? 0 : hd.l2 * shift);
       setHead(l2, calm ? 0 : hd.l2 * shift);
 
       const bioT = calm ? 1 - out : seg(p, PHASE.bio[0], PHASE.bio[1]);
@@ -415,7 +417,7 @@ export default function HelixRibbonHero({
         const centre = -(span / 2) + screwY;
         group.style.transform =
           'translate3d(' +
-          px(-W * 0.04) +
+          px(W < 720 ? 0 : -W * 0.04) +
           ',' +
           px(rise - centre) +
           ',' +
@@ -447,7 +449,7 @@ export default function HelixRibbonHero({
 
       const scrollY = gridScroll(p);
       const avail = H - L.top - L.g;
-      const landY = H * 0.4;
+      const landY = W < 720 ? H * 0.28 : H * 0.4;
       const endY =
         L.gridH <= avail ? L.top + (avail - L.gridH) / 2 : H - L.g - L.gridH;
       const baseY = landY + (endY - landY) * scrollY;

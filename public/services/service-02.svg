@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" width="720" height="480">
+  <rect width="720" height="480" fill="#002846"/>
+  <rect x="40" y="40" width="300" height="400" rx="20" fill="#baddef"/>
+  <rect x="68" y="72" width="244" height="220" rx="12" fill="#ffffff"/>
+  <circle cx="190" cy="182" r="56" fill="#5eb2f2" opacity="0.35"/>
+  <rect x="68" y="316" width="160" height="18" rx="9" fill="#002846"/>
+  <rect x="68" y="350" width="110" height="14" rx="7" fill="#567790"/>
+  <text x="372" y="438" font-family="Impact, 'Arial Narrow', sans-serif" font-size="108" fill="#f8fbfe" letter-spacing="-2">02 SHOP</text>
+  <text x="374" y="74" font-family="sans-serif" font-weight="700" font-size="18" fill="#5eb2f2" letter-spacing="2">E-COMMERCE &amp; SHOPIFY</text>
+</svg>

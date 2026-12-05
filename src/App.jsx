@@ -145,14 +145,14 @@ export default function App() {
   return (
     <div id="top">
       <HelixRibbonHero
-        background="#002846"
-        foreground="#f8fbfe"
+        background="#f8fbfe"
+        foreground="#002846"
         brand="growvity"
         greeting="Grow Your"
         name="Brand."
         portrait="/LOGO/logo-09.png"
         portraitAlt="Growvity Logo"
-        count="( 12 case studies )"
+        count="( 06 services )"
         bio="A modern digital agency helping brands grow through SEO, custom website building, and smart digital solutions."
         scrollHint="Scroll to explore"
         cta={{ label: "Let's Talk", href: '#contact' }}
