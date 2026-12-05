@@ -1,13 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
-import {
-  motion,
-  useAnimationFrame,
-  useMotionTemplate,
-  useMotionValue,
-  useReducedMotion,
-  useSpring,
-  useTransform,
-} from 'motion/react';
+import React from 'react';
 import BackgroundBoxes from './BackgroundBoxes.jsx';
 
 /**
@@ -621,48 +612,6 @@ export default function HelixRibbonHero({
   const firstWord = greeting.split(' ')[0];
   const restWords = greeting.slice(firstWord.length);
 
-  // X-ray lens pointer tracking over the hero stage
-  const rawX = useMotionValue(0);
-  const rawY = useMotionValue(0);
-  const [isSteering, setIsSteering] = useState(false);
-  const reduceMotion = useReducedMotion();
-
-  useEffect(() => {
-    const el = stageRef.current;
-    if (!el) return;
-    const onMove = (e) => {
-      const box = el.getBoundingClientRect();
-      rawX.set(e.clientX - box.left);
-      rawY.set(e.clientY - box.top);
-      setIsSteering(true);
-    };
-    const onLeave = () => setIsSteering(false);
-    el.addEventListener('pointermove', onMove);
-    el.addEventListener('pointerleave', onLeave);
-    return () => {
-      el.removeEventListener('pointermove', onMove);
-      el.removeEventListener('pointerleave', onLeave);
-    };
-  }, [rawX, rawY]);
-
-  useAnimationFrame((time) => {
-    const el = stageRef.current;
-    if (!el || isSteering || window.scrollY > 120) return;
-    const t = reduceMotion ? 0 : time;
-    rawX.set((0.5 + 0.34 * Math.sin(t / 1700)) * el.clientWidth);
-    rawY.set((0.5 + 0.22 * Math.sin(t / 850)) * el.clientHeight);
-  });
-
-  const lensX = useSpring(rawX, { stiffness: 160, damping: 22, mass: 0.6 });
-  const lensY = useSpring(rawY, { stiffness: 160, damping: 22, mass: 0.6 });
-  const lensRadius = useSpring(84, { type: 'spring', stiffness: 240, damping: 30 });
-  const lensDiameter = useTransform(lensRadius, (v) => v * 2);
-  const lensMask = useMotionTemplate`radial-gradient(circle ${lensRadius}px at ${lensX}px ${lensY}px, black 98%, transparent 100%)`;
-
-  useEffect(() => {
-    lensRadius.set(isSteering ? 124 : 84);
-  }, [isSteering, lensRadius]);
-
   return (
     <section
       ref={rootRef}
@@ -678,63 +627,7 @@ export default function HelixRibbonHero({
       <style>{CSS}</style>
       <div ref={stageRef} className="hrh-stage" style={{ height, width: '100%' }}>
         <BackgroundBoxes stageRef={stageRef} />
-        <motion.span
-          aria-hidden="true"
-          style={{
-            x: lensX,
-            y: lensY,
-            width: lensDiameter,
-            height: lensDiameter,
-            translateX: '-50%',
-            translateY: '-50%',
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            zIndex: 5,
-            pointerEvents: 'none',
-            borderRadius: '9999px',
-            border: '1.5px solid rgba(94, 178, 242, 0.55)',
-            boxShadow: 'inset 0 1px 14px rgba(255, 255, 255, 0.7), 0 12px 28px rgba(0, 40, 70, 0.12)',
-            willChange: 'transform',
-          }}
-        />
         <div ref={viewRef} className="hrh-view">
-          <motion.div
-            aria-hidden="true"
-            style={{
-              maskImage: lensMask,
-              WebkitMaskImage: lensMask,
-              position: 'absolute',
-              inset: 0,
-              zIndex: 4,
-              pointerEvents: 'none',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              background: 'rgba(248, 251, 254, 0.88)',
-              contain: 'layout style paint',
-            }}
-          >
-            <div
-              style={{
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                justifyContent: 'center',
-                textAlign: 'center',
-                gap: '0.1em',
-                fontFamily: "'Anton', Impact, sans-serif",
-                fontSize: 'clamp(3rem, 10.5vw, 9rem)',
-                lineHeight: 0.92,
-                letterSpacing: '-0.02em',
-                textTransform: 'uppercase',
-                fontWeight: 400,
-              }}
-            >
-              <div style={{ color: '#5eb2f2' }}>Rank #1 On</div>
-              <div style={{ color: '#002846' }}>Search.</div>
-            </div>
-          </motion.div>
           <div className="hrh-scene">
             <h1
               ref={l1Ref}
