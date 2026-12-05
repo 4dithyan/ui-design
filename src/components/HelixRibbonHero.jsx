@@ -1,4 +1,5 @@
 import React from 'react';
+import BackgroundBoxes from './BackgroundBoxes.jsx';
 
 /**
  * HelixRibbonHero — 3D helix ribbon scroll-storytelling hero adapted for Growvity.
@@ -309,8 +310,8 @@ export default function HelixRibbonHero({
       const lead1 = l1.querySelector('[data-lead]');
       const o2 = lead1 ? lead1.offsetWidth / 100 : 0.5;
       const pw = cap;
-      const gap = -0.08;
-      const lg = cap * 0.1;
+      const gap = 0.01;
+      const lg = cap * 0.14;
       const bw = Math.max(w1 / 100, o2 + pw + gap + w2 / 100);
       const bh = cap * 2 + lg;
       const f = Math.min(
@@ -617,6 +618,7 @@ export default function HelixRibbonHero({
       {fontHref && <link rel="stylesheet" href={fontHref} />}
       <style>{CSS}</style>
       <div ref={stageRef} className="hrh-stage" style={{ height, width: '100%' }}>
+        <BackgroundBoxes stageRef={stageRef} />
         <div ref={viewRef} className="hrh-view">
           <div className="hrh-scene">
             <h1
