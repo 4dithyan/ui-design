@@ -1,5 +1,6 @@
 import React from 'react';
 import BackgroundBoxes from './BackgroundBoxes.jsx';
+import { SWING, stepSwing, rightOfLine, angleFrom, pumpTorque, spanOf, hiddenSide } from './ui/pendulum-wipe-hero';
 
 /**
  * HelixRibbonHero — 3D helix ribbon scroll-storytelling hero adapted for Growvity.
@@ -609,8 +610,197 @@ export default function HelixRibbonHero({
       </span>
     ));
 
-  const firstWord = greeting.split(' ')[0];
-  const restWords = greeting.slice(firstWord.length);
+  // Pendulum wipe state & refs (integrated into existing hero)
+  const wipeFaceRef = React.useRef(null);
+  const wipeRopeRef = React.useRef(null);
+  const wipeRopeShRef = React.useRef(null);
+  const wipeBoxRef = React.useRef(null);
+  const wipeCharmRef = React.useRef(null);
+
+  const LIGHT_HEADLINES = React.useMemo(
+    () => [
+      ['Low', 'Traffic?', "Great products fail when nobody can find them. Most websites lose 90% of potential buyers before the first click."],
+      ['Slow', 'Website?', "Every extra second of load time costs you conversions. Outdated templates quietly drain your ad spend."],
+      ['No', 'Leads?', "Pretty pages without strategy don't pay the bills. Your brand deserves a digital engine that actually sells."],
+    ],
+    []
+  );
+  const DARK_HEADLINES = React.useMemo(
+    () => [
+      ['Rank #1 On', 'Google.', "Technical SEO & semantic content strategy that puts your brand at the top of search results."],
+      ['Built To', 'Convert.', "Custom-coded, 99+ Lighthouse websites engineered for sub-second speed and measurable ROI."],
+      ['Scale With', 'Growvity.', "AI-assisted workflows, CRM sync, and conversion funnels built to turn visitors into loyal clients."],
+    ],
+    []
+  );
+  const [wipeIdx, setWipeIdx] = React.useState({ light: 0, dark: 0 });
+  const [isDarkFace, setIsDarkFace] = React.useState(false);
+
+  const wipeLive = React.useRef({
+    s: { a1: -0.45, w1: 0, a2: -0.45, w2: 0 },
+    drag: null,
+    lastUser: -1e9,
+    t0: 0,
+    hover: null,
+    idx: { light: 0, dark: 0 },
+    armed: { light: false, dark: false },
+  });
+
+  const wipeGeo = React.useCallback((w, h) => {
+    const base = Math.max(0.72 * h, Math.min(1.9 * h, 1.25 * w));
+    const px = w / 2;
+    const py = Math.min(0.66 * h - base, -(w / 2) / Math.tan(0.72));
+    const L = 0.66 * h - py;
+    const charmSize = Math.max(48, Math.min(88, h * 0.09, w * 0.15));
+    return { L, p: [px, py], charm: charmSize };
+  }, []);
+
+  React.useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage || reduced) return;
+    const st = wipeLive.current;
+    let raf = 0;
+    let last = performance.now();
+    st.t0 = last;
+    let acc = 0;
+
+    const frame = (now) => {
+      raf = requestAnimationFrame(frame);
+      const isScrolled = window.scrollY > 40;
+      const wf = wipeFaceRef.current;
+      const box = wipeBoxRef.current;
+      const ropeSvg = wipeRopeRef.current?.parentElement;
+      if (isScrolled) {
+        if (wf) wf.style.opacity = '0';
+        if (box) box.style.opacity = '0';
+        if (ropeSvg) ropeSvg.style.opacity = '0';
+        document.documentElement.style.setProperty('--wipe-clip', 'polygon(0 0,0 0,0 0)');
+        last = now;
+        return;
+      }
+      if (wf) wf.style.opacity = '1';
+      if (box) box.style.opacity = '1';
+      if (ropeSvg) ropeSvg.style.opacity = '1';
+      const dtw = Math.min(0.05, (now - last) / 1000) * 0.55;
+      last = now;
+      const w = stage.clientWidth;
+      const h = stage.clientHeight;
+      if (!w || !h) return;
+      const { L, p, charm: cs } = wipeGeo(w, h);
+      const s = st.s;
+      const t = (now - st.t0) / 1000;
+      const idle = now - st.lastUser > 3200 && !st.drag;
+      let torque = 0;
+      if (!st.drag && idle && t > 1.2) {
+        torque = pumpTorque(s, 0.58);
+      }
+      acc += dtw;
+      let steps = 0;
+      while (acc >= SWING.dt && steps < 40) {
+        stepSwing(s, torque, st.drag ? st.drag.to : null);
+        acc -= SWING.dt;
+        steps++;
+      }
+      if (steps >= 40) acc = 0;
+
+      const a = s.a1;
+      const zone = spanOf(p, w * 0.2, h * 0.3, w * 0.8, h * 0.65);
+      const hid = hiddenSide(a, zone);
+      let idxChanged = false;
+      if (hid === 'L') {
+        if (st.armed.light) {
+          st.idx = { light: (st.idx.light + 1) % LIGHT_HEADLINES.length, dark: st.idx.dark };
+          st.armed.light = false;
+          idxChanged = true;
+        }
+      } else st.armed.light = true;
+      if (hid === 'R') {
+        if (st.armed.dark) {
+          st.idx = { light: st.idx.light, dark: (st.idx.dark + 1) % DARK_HEADLINES.length };
+          st.armed.dark = false;
+          idxChanged = true;
+        }
+      } else st.armed.dark = true;
+      if (idxChanged) setWipeIdx({ ...st.idx });
+
+      // Smoothly track which face is active for the bottom-left bio
+      setIsDarkFace(a < 0);
+
+      const rx = p[0] + L * Math.sin(a);
+      const ry = p[1] + L * Math.cos(a);
+      const poly = rightOfLine(p, a, w, h);
+      const polyStr = poly.length
+        ? 'polygon(' + poly.map((q) => q[0].toFixed(2) + 'px ' + q[1].toFixed(2) + 'px').join(',') + ')'
+        : 'polygon(0 0,0 0,0 0)';
+      if (wf) {
+        wf.style.clipPath = polyStr;
+      }
+      document.documentElement.style.setProperty('--wipe-clip', polyStr);
+      const rope = wipeRopeRef.current;
+      const ropeSh = wipeRopeShRef.current;
+      if (rope && ropeSh) {
+        for (const [ln, dx, dy] of [
+          [rope, 0, 0],
+          [ropeSh, 6, 10],
+        ]) {
+          ln.setAttribute('x1', (p[0] + dx).toFixed(2));
+          ln.setAttribute('y1', (p[1] + dy).toFixed(2));
+          ln.setAttribute('x2', (rx + dx).toFixed(2));
+          ln.setAttribute('y2', (ry + dy).toFixed(2));
+        }
+      }
+      const ch = wipeCharmRef.current;
+      if (box && ch) {
+        box.style.transform =
+          'translate(' + (rx - cs / 2).toFixed(2) + 'px,' + (ry - cs * 0.012).toFixed(2) + 'px)';
+        ch.style.transform = 'rotate(' + (-s.a2).toFixed(5) + 'rad)';
+      }
+    };
+    raf = requestAnimationFrame(frame);
+    return () => {
+      cancelAnimationFrame(raf);
+    };
+  }, [reduced, wipeGeo, LIGHT_HEADLINES.length, DARK_HEADLINES.length]);
+
+  const onWipeCharmDown = (e) => {
+    const stage = stageRef.current;
+    if (!stage) return;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    const r = stage.getBoundingClientRect();
+    const { p } = wipeGeo(r.width, r.height);
+    const a = angleFrom(p, [e.clientX - r.left, e.clientY - r.top]);
+    wipeLive.current.drag = { id: e.pointerId, to: a, hist: [[performance.now(), a]], moved: 0, x0: e.clientX, y0: e.clientY };
+    wipeLive.current.lastUser = performance.now();
+  };
+  const onWipeCharmMove = (e) => {
+    const d = wipeLive.current.drag;
+    const stage = stageRef.current;
+    if (!d || d.id !== e.pointerId || !stage) return;
+    const r = stage.getBoundingClientRect();
+    const { p } = wipeGeo(r.width, r.height);
+    const a = Math.max(-1.2, Math.min(1.2, angleFrom(p, [e.clientX - r.left, e.clientY - r.top])));
+    d.to = a;
+    d.moved = Math.max(d.moved, Math.hypot(e.clientX - d.x0, e.clientY - d.y0));
+    const now = performance.now();
+    d.hist.push([now, a]);
+    while (d.hist.length > 2 && now - d.hist[0][0] > 90) d.hist.shift();
+    wipeLive.current.lastUser = now;
+  };
+  const onWipeCharmUp = (e) => {
+    const st = wipeLive.current;
+    const d = st.drag;
+    if (!d || d.id !== e.pointerId) return;
+    st.drag = null;
+    st.lastUser = performance.now();
+    if (d.moved < 6) {
+      st.s.w1 += (st.s.w1 !== 0 ? Math.sign(st.s.w1) : -Math.sign(st.s.a1 || 1)) * 0.75;
+      return;
+    }
+    const h0 = d.hist[0];
+    const h1 = d.hist[d.hist.length - 1];
+    const dt = (h1[0] - h0[0]) / 1000;
+    if (dt > 0.008) st.s.w1 = Math.max(-3.2, Math.min(3.2, (h1[1] - h0[1]) / dt));
+  };
 
   return (
     <section
@@ -627,34 +817,148 @@ export default function HelixRibbonHero({
       <style>{CSS}</style>
       <div ref={stageRef} className="hrh-stage" style={{ height, width: '100%' }}>
         <BackgroundBoxes stageRef={stageRef} />
-        <div ref={viewRef} className="hrh-view">
+        <div ref={viewRef} className="hrh-view" style={{ zIndex: 2 }}>
+          <div
+            ref={wipeFaceRef}
+            aria-hidden="true"
+            style={{
+              position: 'absolute',
+              inset: 0,
+              zIndex: 3,
+              pointerEvents: 'none',
+              background: '#002846',
+              color: '#f8fbfe',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'center',
+              textAlign: 'center',
+              padding: '0 1rem',
+            }}
+          >
+            <div
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'center',
+                textAlign: 'center',
+                gap: '0.06em',
+                fontFamily: "'Anton', Impact, sans-serif",
+                fontSize: 'clamp(3.4rem, 12vw, 10.5rem)',
+                lineHeight: 0.9,
+                letterSpacing: '-0.02em',
+                textTransform: 'uppercase',
+                fontWeight: 400,
+                transform: 'translateY(-3.5vh)',
+              }}
+            >
+              <div style={{ color: '#5eb2f2' }}>{DARK_HEADLINES[wipeIdx.dark][0]}</div>
+              <div style={{ color: '#f8fbfe' }}>{DARK_HEADLINES[wipeIdx.dark][1]}</div>
+            </div>
+            <div className="hrh-foot" style={{ pointerEvents: 'none' }}>
+              <p className="hrh-bio" style={{ color: '#f8fbfe' }}>
+                {bio}
+              </p>
+              <span className="hrh-hint" style={{ color: '#f8fbfe' }}>
+                {scrollHint}
+              </span>
+            </div>
+          </div>
+          <svg
+            aria-hidden="true"
+            style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', zIndex: 4, pointerEvents: 'none', overflow: 'visible' }}
+          >
+            <line ref={wipeRopeShRef} stroke="rgba(0,0,0,0.16)" strokeWidth={3} strokeLinecap="round" />
+            <line ref={wipeRopeRef} stroke="#5eb2f2" strokeWidth={2} strokeLinecap="round" />
+          </svg>
+          <div
+            ref={wipeBoxRef}
+            style={{
+              position: 'absolute',
+              left: 0,
+              top: 0,
+              zIndex: 5,
+              width: 72,
+              height: 88,
+              filter: 'drop-shadow(6px 10px 8px rgba(0,40,70,0.28))',
+            }}
+          >
+            <button
+              ref={wipeCharmRef}
+              type="button"
+              aria-label="Swing the charm to wipe the hero"
+              onPointerDown={onWipeCharmDown}
+              onPointerMove={onWipeCharmMove}
+              onPointerUp={onWipeCharmUp}
+              onPointerCancel={onWipeCharmUp}
+              style={{
+                width: 72,
+                height: 88,
+                padding: 0,
+                border: 0,
+                background: 'transparent',
+                cursor: 'grab',
+                touchAction: 'none',
+                transformOrigin: '50% 1%',
+              }}
+            >
+              <svg
+                viewBox="0 0 240 292"
+                width={72}
+                height={88}
+                aria-hidden="true"
+                style={{ width: '100%', height: '100%', display: 'block', pointerEvents: 'none' }}
+              >
+                <defs>
+                  <linearGradient id="gw-ring" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stopColor="#ffffff" />
+                    <stop offset="50%" stopColor="#94a3b8" />
+                    <stop offset="100%" stopColor="#475569" />
+                  </linearGradient>
+                  <linearGradient id="gw-badge" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stopColor="#f8fbfe" />
+                    <stop offset="55%" stopColor="#dbeafe" />
+                    <stop offset="100%" stopColor="#93c5fd" />
+                  </linearGradient>
+                </defs>
+                {/* Top metallic ring */}
+                <circle cx="120" cy="26" r="18" fill="none" stroke="url(#gw-ring)" strokeWidth="8" />
+                {/* Rounded square charm */}
+                <rect x="20" y="52" width="200" height="220" rx="52" fill="url(#gw-badge)" stroke="#ffffff" strokeWidth="4" />
+                {/* Growth trend arrow + spark */}
+                <path
+                  d="M68 192 L106 154 L134 176 L174 124"
+                  fill="none"
+                  stroke="#002846"
+                  strokeWidth="16"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M144 124 H174 V154"
+                  fill="none"
+                  stroke="#002846"
+                  strokeWidth="16"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <circle cx="174" cy="124" r="7" fill="#5eb2f2" />
+              </svg>
+            </button>
+          </div>
           <div className="hrh-scene">
             <h1
               ref={l1Ref}
               className="hrh-line"
               style={{ margin: 0 }}
-              aria-label={greeting + ' ' + name}
+              aria-label={LIGHT_HEADLINES[wipeIdx.light].join(' ')}
             >
-              <span data-lead="" style={{ display: 'inline-block' }}>
-                {letters(firstWord + ' ', 0.08)}
-              </span>
-              {letters(
-                restWords.trimStart(),
-                0.08 + (firstWord.length + 1) * 0.045
-              )}
+              {LIGHT_HEADLINES[wipeIdx.light][0]}
             </h1>
-            <div ref={portRef} className="hrh-port">
-              <img
-                src={portrait}
-                alt={portraitAlt}
-                width={480}
-                height={600}
-                style={{ maxWidth: 'none' }}
-                draggable={false}
-              />
-            </div>
+            <div ref={portRef} className="hrh-port" style={{ display: 'none' }} aria-hidden="true" />
             <div ref={l2Ref} className="hrh-line hrh-line-sky" aria-hidden="true">
-              {letters(name, 0.3)}
+              {LIGHT_HEADLINES[wipeIdx.light][1]}
             </div>
             <div
               ref={groupRef}
@@ -679,7 +983,7 @@ export default function HelixRibbonHero({
           </div>
         </div>
 
-        <div ref={countRef} className="hrh-count">
+        <div ref={countRef} className="hrh-count" style={{ display: 'none' }} aria-hidden="true">
           <span className="hrh-fade" style={{ display: 'block' }}>
             {count}
           </span>
@@ -709,8 +1013,10 @@ export default function HelixRibbonHero({
           ))}
         </div>
 
-        <div ref={footRef} className="hrh-foot">
-          <p className="hrh-bio hrh-fade">{bio}</p>
+        <div ref={footRef} className="hrh-foot" style={{ zIndex: 1 }}>
+          <p className="hrh-bio hrh-fade" style={{ color: '#002846' }}>
+            {bio}
+          </p>
           <span className="hrh-hint hrh-fade">{scrollHint}</span>
         </div>
 

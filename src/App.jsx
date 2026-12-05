@@ -180,6 +180,36 @@ export default function App() {
         </div>
       </header>
 
+      {!isIsland && (
+        <header
+          className="di-header"
+          aria-hidden="true"
+          style={{
+            clipPath: 'var(--wipe-clip, polygon(0 0,0 0,0 0))',
+            WebkitClipPath: 'var(--wipe-clip, polygon(0 0,0 0,0 0))',
+            pointerEvents: 'none',
+            color: '#f8fbfe',
+          }}
+        >
+          <div className="di-inner" style={{ pointerEvents: 'none' }}>
+            <span className="di-brand" style={{ color: '#f8fbfe' }}>
+              <img src="/LOGO/logo-09.png" alt="" width="26" height="26" />
+              <span>growvity</span>
+            </span>
+            <nav className="di-nav">
+              <span className="di-link" style={{ color: '#f8fbfe' }}>Services</span>
+              <span className="di-sep" style={{ color: 'rgba(248, 251, 254, 0.45)' }}>/</span>
+              <span className="di-link" style={{ color: '#f8fbfe' }}>Results</span>
+              <span className="di-sep" style={{ color: 'rgba(248, 251, 254, 0.45)' }}>/</span>
+              <span className="di-link" style={{ color: '#f8fbfe' }}>Contact</span>
+            </nav>
+            <span className="di-cta" style={{ background: '#5eb2f2', color: '#002846' }}>
+              Let&apos;s Talk
+            </span>
+          </div>
+        </header>
+      )}
+
       <HelixRibbonHero
         showNav={false}
         background="#f8fbfe"
