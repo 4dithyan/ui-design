@@ -634,7 +634,6 @@ export default function HelixRibbonHero({
     []
   );
   const [wipeIdx, setWipeIdx] = React.useState({ light: 0, dark: 0 });
-  const [isDarkFace, setIsDarkFace] = React.useState(false);
 
   const wipeLive = React.useRef({
     s: { a1: -0.45, w1: 0, a2: -0.45, w2: 0 },
@@ -670,17 +669,23 @@ export default function HelixRibbonHero({
       const wf = wipeFaceRef.current;
       const box = wipeBoxRef.current;
       const ropeSvg = wipeRopeRef.current?.parentElement;
+      const wipeHeader = document.getElementById('wipe-header-overlay');
       if (isScrolled) {
-        if (wf) wf.style.opacity = '0';
-        if (box) box.style.opacity = '0';
-        if (ropeSvg) ropeSvg.style.opacity = '0';
-        document.documentElement.style.setProperty('--wipe-clip', 'polygon(0 0,0 0,0 0)');
+        if (wf && wf.style.visibility !== 'hidden') {
+          wf.style.visibility = 'hidden';
+          if (box) box.style.visibility = 'hidden';
+          if (ropeSvg) ropeSvg.style.visibility = 'hidden';
+          if (wipeHeader) wipeHeader.style.visibility = 'hidden';
+        }
         last = now;
         return;
       }
-      if (wf) wf.style.opacity = '1';
-      if (box) box.style.opacity = '1';
-      if (ropeSvg) ropeSvg.style.opacity = '1';
+      if (wf && wf.style.visibility === 'hidden') {
+        wf.style.visibility = 'visible';
+        if (box) box.style.visibility = 'visible';
+        if (ropeSvg) ropeSvg.style.visibility = 'visible';
+        if (wipeHeader) wipeHeader.style.visibility = 'visible';
+      }
       const dtw = Math.min(0.05, (now - last) / 1000) * 0.55;
       last = now;
       const w = stage.clientWidth;
@@ -723,8 +728,7 @@ export default function HelixRibbonHero({
       } else st.armed.dark = true;
       if (idxChanged) setWipeIdx({ ...st.idx });
 
-      // Smoothly track which face is active for the bottom-left bio
-      setIsDarkFace(a < 0);
+      // Copy swaps only while hidden behind the wipe
 
       const rx = p[0] + L * Math.sin(a);
       const ry = p[1] + L * Math.cos(a);
@@ -735,7 +739,10 @@ export default function HelixRibbonHero({
       if (wf) {
         wf.style.clipPath = polyStr;
       }
-      document.documentElement.style.setProperty('--wipe-clip', polyStr);
+      if (wipeHeader) {
+        wipeHeader.style.clipPath = polyStr;
+        wipeHeader.style.WebkitClipPath = polyStr;
+      }
       const rope = wipeRopeRef.current;
       const ropeSh = wipeRopeShRef.current;
       if (rope && ropeSh) {

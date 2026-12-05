@@ -182,6 +182,7 @@ export default function App() {
 
       {!isIsland && (
         <header
+          id="wipe-header-overlay"
           className="di-header"
           aria-hidden="true"
           style={{
