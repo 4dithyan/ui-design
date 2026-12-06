@@ -120,6 +120,7 @@ const CSS = [
   '.hrh-count{position:absolute;left:0;top:0;z-index:3;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;line-height:1;white-space:nowrap;color:#567790}',
   '.hrh-grid{position:absolute;inset:0;z-index:5;pointer-events:none}',
   '.hrh-card{position:absolute;left:0;top:0;opacity:0}',
+  '@media (max-width:719px){.hrh-grid .rmc-ghost-a{padding:12px}.hrh-grid .rmc-ghost-a .rmc-head{display:block}.hrh-grid .rmc-ghost-a .rmc-t,.hrh-grid .rmc-live .rmc-t{font-size:15px !important}.hrh-grid .rmc-ghost-a .rmc-a,.hrh-grid .rmc-live .rmc-a{font-size:10px}.hrh-grid .rmc-ghost-a .rmc-gbtn,.hrh-grid .rmc-btn,.hrh-grid .rmc-btnshadow{display:none}.hrh-grid .rmc-card{border-radius:14px}}',
   '.hrh-card-img{position:relative;overflow:hidden;background:#ffffff;border-radius:10px;border:1px solid rgba(0,40,70,0.12);box-shadow:0 10px 28px rgba(0,40,70,0.08)}',
   '.hrh-card-img img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}',
   '.hrh-cap{display:flex;justify-content:space-between;padding-top:10px;font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;line-height:1;color:#002846}',
@@ -390,16 +391,16 @@ export default function HelixRibbonHero({
         y: Math.floor(i / cols) * (L.th + capRow + gy),
       }));
       cards.forEach((c) => {
-        const img = c.firstElementChild;
-        img.style.width = px(L.tw);
-        img.style.height = px(L.th);
         c.style.width = px(L.tw);
+        c.style.height = px(L.th);
       });
       draw(true);
+      drawnProgress = cur;
     };
 
     let cur = 0;
     let goal = 0;
+    let drawnProgress = NaN;
     const shade = new Float32Array(slices.length).fill(-1);
 
     const draw = (force) => {
@@ -490,14 +491,11 @@ export default function HelixRibbonHero({
           el.style.opacity = '0';
           continue;
         }
-        const img = el.firstElementChild;
         const cap = el.lastElementChild;
         if (calm) {
           el.style.opacity = String(t);
           el.style.transform =
             'translate(' + px(slot.x) + ',' + px(baseY + slot.y) + ')';
-          img.style.width = px(L.tw);
-          img.style.height = px(L.th);
           cap.style.opacity = '1';
           continue;
         }
@@ -517,16 +515,13 @@ export default function HelixRibbonHero({
         else fromY = -h * 1.05;
         const x = sx + (fromX - sx) * k;
         const y = sy + (fromY - sy) * k;
-        img.style.width = px(w);
-        img.style.height = px(h);
-        el.style.width = px(w);
         el.style.opacity = String(Math.min(1, t * 3));
         el.style.transform =
           'translate3d(' +
           px(x) +
           ',' +
           px(y) +
-          ',0) perspective(' +
+          ',0) scale(' + grow.toFixed(4) + ') perspective(' +
           px(L.persp) +
           ') rotateX(' +
           (k * 16).toFixed(2) +
@@ -569,7 +564,10 @@ export default function HelixRibbonHero({
         cur += (goal - cur) * k;
         if (Math.abs(goal - cur) < 0.00005) cur = goal;
       }
-      draw();
+      if (cur !== drawnProgress) {
+        draw();
+        drawnProgress = cur;
+      }
       raf = visible ? requestAnimationFrame(tick) : 0;
     };
 
