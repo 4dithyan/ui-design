@@ -164,10 +164,13 @@ export default function HelixRibbonHero({
   const rootRef = React.useRef(null);
   const stageRef = React.useRef(null);
   const viewRef = React.useRef(null);
+  const darkViewRef = React.useRef(null);
   const groupRef = React.useRef(null);
   const screwRef = React.useRef(null);
   const l1Ref = React.useRef(null);
   const l2Ref = React.useRef(null);
+  const darkL1Ref = React.useRef(null);
+  const darkL2Ref = React.useRef(null);
   const portRef = React.useRef(null);
   const countRef = React.useRef(null);
   const footRef = React.useRef(null);
@@ -202,10 +205,13 @@ export default function HelixRibbonHero({
     const root = rootRef.current;
     const stage = stageRef.current;
     const view = viewRef.current;
+    const darkView = darkViewRef.current;
     const group = groupRef.current;
     const screw = screwRef.current;
     const l1 = l1Ref.current;
     const l2 = l2Ref.current;
+    const darkL1 = darkL1Ref.current;
+    const darkL2 = darkL2Ref.current;
     const port = portRef.current;
     const countEl = countRef.current;
     const foot = footRef.current;
@@ -215,10 +221,13 @@ export default function HelixRibbonHero({
       !root ||
       !stage ||
       !view ||
+      !darkView ||
       !group ||
       !screw ||
       !l1 ||
       !l2 ||
+      !darkL1 ||
+      !darkL2 ||
       !port ||
       !countEl ||
       !foot ||
@@ -270,6 +279,7 @@ export default function HelixRibbonHero({
       L.pitch = L.ch * HELIX.pitch;
       L.persp = U * 1.05;
       view.style.perspective = px(L.persp);
+      darkView.style.perspective = px(L.persp);
       const sw = 2 * L.R * Math.sin(L.dTheta / S / 2);
       const dy = (L.pitch * (L.dTheta / S)) / (Math.PI * 2);
       const skew = (Math.atan2(dy, sw) * 180) / Math.PI;
@@ -339,6 +349,12 @@ export default function HelixRibbonHero({
 
       place(l1, l1X, topY);
       place(l2, l2X, line2Y);
+      place(darkL1, l1X, topY);
+      place(darkL2, l2X, line2Y);
+      darkL1.style.transform =
+        'translate3d(' + darkL1.dataset.x + 'px,' + darkL1.dataset.y + 'px,' + px(L.zHead) + ')';
+      darkL2.style.transform =
+        'translate3d(' + darkL2.dataset.x + 'px,' + darkL2.dataset.y + 'px,' + px(L.zHead) + ')';
       L.l1x = l1X;
       L.l2x = l2X;
       port.style.width = px((pw * f) / s);
@@ -948,33 +964,17 @@ export default function HelixRibbonHero({
               pointerEvents: 'none',
               background: '#002846',
               color: '#f8fbfe',
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-              textAlign: 'center',
-              padding: '0 1rem',
             }}
           >
-            <div
-              style={{
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                justifyContent: 'center',
-                textAlign: 'center',
-                gap: '0.06em',
-                fontFamily: "'Anton', Impact, sans-serif",
-                fontSize: 'clamp(3.4rem, 12vw, 10.5rem)',
-                lineHeight: 0.9,
-                letterSpacing: '-0.02em',
-                textTransform: 'uppercase',
-                fontWeight: 400,
-                transform: 'translateY(-3.5vh)',
-              }}
-            >
-              <div style={{ color: '#5eb2f2' }}>{DARK_HEADLINES[wipeIdx.dark][0]}</div>
-              <div style={{ color: '#f8fbfe' }}>{DARK_HEADLINES[wipeIdx.dark][1]}</div>
+            <div ref={darkViewRef} className="hrh-view">
+              <div className="hrh-scene">
+                <div ref={darkL1Ref} className="hrh-line" style={{ color: '#5eb2f2' }}>
+                  {DARK_HEADLINES[wipeIdx.dark][0]}
+                </div>
+                <div ref={darkL2Ref} className="hrh-line" style={{ color: '#f8fbfe' }}>
+                  {DARK_HEADLINES[wipeIdx.dark][1]}
+                </div>
+              </div>
             </div>
             <div className="hrh-foot" style={{ pointerEvents: 'none' }}>
               <p className="hrh-bio" style={{ color: '#f8fbfe' }}>
