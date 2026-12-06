@@ -6,31 +6,31 @@ import { ZoomParallax } from './components/ui/zoom-parallax.tsx';
 
 const PARALLAX_IMAGES = [
   {
-    src: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80',
+    src: '/images/parallax/parallax-1.webp',
     alt: 'Custom web development and clean code',
   },
   {
-    src: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80',
+    src: '/images/parallax/parallax-2.webp',
     alt: 'Analytics dashboard and conversion metrics',
   },
   {
-    src: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
+    src: '/images/parallax/parallax-3.webp',
     alt: 'Data visualization and growth tracking',
   },
   {
-    src: 'https://images.unsplash.com/photo-1522542550221-31fd19575a2d?auto=format&fit=crop&w=1200&q=80',
+    src: '/images/parallax/parallax-4.webp',
     alt: 'UI/UX design and prototyping',
   },
   {
-    src: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1200&q=80',
+    src: '/images/parallax/parallax-5.webp',
     alt: 'Responsive web interfaces',
   },
   {
-    src: 'https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=1200&q=80',
+    src: '/images/parallax/parallax-6.webp',
     alt: 'Brand identity and digital craft',
   },
   {
-    src: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80',
+    src: '/images/parallax/parallax-7.webp',
     alt: 'Modern architectural precision',
   },
 ];
