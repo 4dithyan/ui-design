@@ -115,19 +115,19 @@ const METRICS = [
 
 const PROMISES = [
   {
-    num: '01',
-    title: 'Free homepage concept first',
-    desc: 'We design your homepage concept in 2–3 working days before you commit. Like the direction? Then we kick off.',
+    stage: 'Before you commit',
+    title: 'See your homepage first',
+    desc: 'Get a free homepage concept in 2–3 working days. If you like the direction, we start the project.',
   },
   {
-    num: '02',
-    title: '90+ mobile speed, guaranteed',
-    desc: 'Every launch is engineered for 90+ mobile PageSpeed and Core Web Vitals, because slow sites lose both customers and rankings.',
+    stage: 'At launch',
+    title: '90+ mobile PageSpeed, guaranteed',
+    desc: 'We build for fast mobile browsing and check Core Web Vitals before your site goes live.',
   },
   {
-    num: '03',
-    title: '3 months of free post-launch care',
-    desc: 'Updates, backups, and up to 5 small content or layout tweaks a month—included free for 3 months after launch.',
+    stage: 'After launch',
+    title: 'Three months of free support',
+    desc: 'You get updates, backups, and up to five small content or layout changes each month.',
   },
 ];
 
@@ -182,37 +182,22 @@ const PROCESS_STEPS = [
   },
 ];
 
-const PHILOSOPHY_PILLARS = [
-  { label: 'Founded On', value: 'Design Excellence & Quality Craft' },
-  { label: 'Approach', value: 'Clear, Goal-Driven Strategy' },
-  { label: 'Delivery', value: 'Hands-On Dedicated Support' },
-];
-
-const COMMITMENTS = [
+const CLIENT_OUTCOMES = [
   {
-    num: '01',
-    title: 'Your Business Goals Come First',
-    desc: 'We don’t push unnecessary complexity. Every decision is focused on turning visitors into paying customers and increasing your revenue.',
+    title: 'Get found by the right people',
+    desc: 'Build in SEO from the start so customers can find you when they search.',
   },
   {
-    num: '02',
-    title: 'Effortless for Your Customers',
-    desc: 'A website should be intuitive and pleasurable to browse. We create smooth, clear journeys where your customers find what they need in seconds.',
+    title: 'Give visitors a clear next step',
+    desc: 'Make it easy to understand what you offer, book a call, or buy.',
   },
   {
-    num: '03',
-    title: 'Built to Last & Easy to Manage',
-    desc: 'No fragile setups or frustrating headaches. Everything is crafted cleanly so your team can easily update content and scale without stress.',
+    title: 'Make updates yourself',
+    desc: 'Change a price, add a photo, or publish a page without waiting on a developer.',
   },
   {
-    num: '04',
-    title: 'Design That Actually Gets Seen',
-    desc: 'A gorgeous website is only valuable when people find it. We bake top-tier search visibility and marketing readiness directly into your launch.',
-  },
-  {
-    num: '05',
-    title: 'Smart Automation to Save You Time',
-    desc: 'Practical technology that works for you: we set up automated assistants that answer inquiries, qualify leads, and save your team hours every week.',
+    title: 'Spend less time chasing leads',
+    desc: 'Send enquiries to your CRM and automate routine follow-ups.',
   },
 ];
 
@@ -412,80 +397,55 @@ export default function App() {
           </div>
         </section>
 
-        <section className="philosophy-section" id="philosophy">
-          <div className="container">
-            <div className="philosophy-grid">
-              <div className="philosophy-left reveal-up">
-                <span className="section-eyebrow">Studio Philosophy</span>
-                <h2 className="section-title">Thoughtfully designed. Intentionally built.</h2>
-                <p className="philosophy-lead">
-                  At Growvity, we combine world-class design, modern web development, digital marketing, and smart automation to build websites and products that genuinely help your business grow.
-                </p>
-                <p className="philosophy-body">
-                  We work as your dedicated creative partner. Rather than confusing you with technical jargon or handing off designs that don&apos;t convert, our team takes care of the entire process from start to finish—delivering an experience that looks stunning, works effortlessly on every device, and delivers tangible business results.
-                </p>
+        <section className="philosophy-section" id="philosophy" aria-labelledby="philosophy-title">
+          <div className="container philosophy-grid">
+            <div>
+              <span className="section-eyebrow">Studio Philosophy</span>
+              <h2 className="section-title philosophy-title" id="philosophy-title">
+                Can your website turn a visit into a lead?
+              </h2>
+              <p className="philosophy-lead">
+                We start with what you want customers to do. Then we build the site around making that action easy.
+              </p>
+              <a href="#contact" className="philosophy-link">
+                Tell us about your project <span aria-hidden="true">→</span>
+              </a>
+            </div>
 
-                <div className="philosophy-pillars">
-                  {PHILOSOPHY_PILLARS.map((pillar) => (
-                    <div key={pillar.label} className="pillar-item">
-                      <span className="pillar-label">{pillar.label}</span>
-                      <span className="pillar-value">{pillar.value}</span>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="philosophy-cta-box">
-                  <p>
-                    <strong>Ready to collaborate?</strong> We partner with a curated selection of clients each quarter to give your vision our complete, undivided attention.
-                  </p>
-                  <a href="#contact" className="btn btn-sky">
-                    <span>Start a Project</span>
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                      <path d="M3.333 8h9.334M8.667 4l4 4-4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  </a>
-                </div>
-              </div>
-
-              <div className="philosophy-right reveal-up" style={{ '--delay': '100ms' }}>
-                <div className="commitments-header">
-                  <span className="commitments-badge">The Studio Standard</span>
-                  <h3>Five Core Commitments</h3>
-                </div>
-                <div className="commitments-list">
-                  {COMMITMENTS.map((item) => (
-                    <div key={item.num} className="commitment-card">
-                      <span className="commitment-num">{item.num}</span>
-                      <div>
-                        <h4>{item.title}</h4>
-                        <p>{item.desc}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
+            <div>
+              <h3 className="philosophy-outcomes-title">What that looks like</h3>
+              <ul className="philosophy-outcomes">
+                {CLIENT_OUTCOMES.map(({ title, desc }) => (
+                  <li key={title}>
+                    <h4>{title}</h4>
+                    <p>{desc}</p>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </section>
 
-        <section className="promises-section" id="promises">
-          <div className="container">
-            <div className="section-header reveal-up">
+        <section className="promises-section" id="promises" aria-labelledby="promises-title">
+          <div className="container promises-layout">
+            <div className="section-header">
               <span className="section-eyebrow">The Growvity Promise</span>
-              <h2 className="section-title">Three promises, in writing.</h2>
+              <h2 className="section-title" id="promises-title">Know what you’ll get before you sign.</h2>
               <p className="section-desc">
-                The usual worries about hiring a digital agency, answered before you sign anything.
+                See the design, know how fast your site will be, and get help once it’s live.
               </p>
             </div>
-            <div className="promises-grid">
-              {PROMISES.map((item, idx) => (
-                <div key={item.num} className="promise-card reveal-up" style={{ '--delay': `${idx * 80}ms` }}>
-                  <span className="promise-num">{item.num}</span>
-                  <h3 className="promise-title">{item.title}</h3>
-                  <p className="promise-desc">{item.desc}</p>
-                </div>
+            <ol className="promises-list">
+              {PROMISES.map(({ stage, title, desc }) => (
+                <li key={stage}>
+                  <span className="promise-stage">{stage}</span>
+                  <div>
+                    <h3 className="promise-title">{title}</h3>
+                    <p className="promise-desc">{desc}</p>
+                  </div>
+                </li>
               ))}
-            </div>
+            </ol>
           </div>
         </section>
 

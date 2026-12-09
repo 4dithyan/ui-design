@@ -1608,156 +1608,78 @@ a {
    Studio Philosophy & Interactive Process Sections
    ========================================================================== */
 .philosophy-section {
-  padding: 96px 0;
+  padding: clamp(64px, 8vw, 112px) 0;
 }
 
 .philosophy-grid {
   display: grid;
-  grid-template-columns: 1.05fr 1fr;
-  gap: 48px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  gap: clamp(28px, 7vw, 104px);
   align-items: start;
 }
 
+.philosophy-title {
+  max-width: 16ch;
+  font-size: clamp(2.2rem, 4.2vw, 4rem);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
 .philosophy-lead {
-  font-size: 1.08rem;
-  font-weight: 500;
-  color: var(--navy);
-  margin: 16px 0 12px;
-  line-height: 1.65;
-}
-
-.philosophy-body {
+  max-width: 42ch;
+  margin: 20px 0 24px;
   color: var(--storm);
-  font-size: 0.96rem;
-  line-height: 1.7;
-  margin: 0 0 28px;
+  font-size: clamp(1.05rem, 1.55vw, 1.25rem);
+  line-height: 1.6;
 }
 
-.philosophy-pillars {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
-  margin-bottom: 28px;
-}
-
-.pillar-item {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 16px;
-}
-
-.pillar-label {
-  display: block;
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--sky);
-  margin-bottom: 6px;
-}
-
-.pillar-value {
-  display: block;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--navy);
-  line-height: 1.4;
-}
-
-.philosophy-cta-box {
-  background: var(--navy);
-  color: #f8fbfe;
-  border-radius: var(--radius-lg);
-  padding: 24px 28px;
-  display: flex;
+.philosophy-link {
+  display: inline-flex;
+  gap: 12px;
   align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-}
-
-.philosophy-cta-box p {
-  margin: 0;
-  font-size: 0.94rem;
-  line-height: 1.55;
-  color: rgba(248, 251, 254, 0.86);
-}
-
-.philosophy-cta-box strong {
-  color: #ffffff;
-}
-
-.philosophy-cta-box .btn-sky {
-  flex-shrink: 0;
-}
-
-.commitments-header {
-  margin-bottom: 18px;
-}
-
-.commitments-badge {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--sky);
-  margin-bottom: 6px;
-}
-
-.commitments-header h3 {
-  font-size: 1.45rem;
-  font-weight: 700;
+  padding-block: 8px;
+  border-bottom: 2px solid #3483be;
   color: var(--navy);
-}
-
-.commitments-list {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.commitment-card {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 18px 20px;
-  transition: transform 0.25s var(--ease-out), border-color 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
-}
-
-.commitment-card:hover {
-  transform: translateY(-2px);
-  border-color: rgba(94, 178, 242, 0.45);
-  box-shadow: var(--shadow-sm);
-}
-
-.commitment-num {
-  flex-shrink: 0;
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: 0.82rem;
   font-weight: 700;
-  color: var(--sky);
-  background: rgba(94, 178, 242, 0.12);
-  padding: 5px 10px;
-  border-radius: 999px;
-  margin-top: 2px;
 }
 
-.commitment-card h4 {
+.philosophy-link:hover {
+  color: #276491;
+}
+
+.philosophy-link:focus-visible {
+  outline: 2px solid #3483be;
+  outline-offset: 4px;
+}
+
+.philosophy-outcomes-title {
+  margin-bottom: 12px;
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+}
+
+.philosophy-outcomes {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+  list-style: none;
+}
+
+.philosophy-outcomes li {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.philosophy-outcomes h4 {
   margin: 0 0 4px;
-  font-size: 1.02rem;
-  font-weight: 700;
-  color: var(--navy);
+  font-size: 1.1rem;
+  line-height: 1.35;
 }
 
-.commitment-card p {
+.philosophy-outcomes p {
+  max-width: 48ch;
   margin: 0;
-  font-size: 0.9rem;
   color: var(--storm);
-  line-height: 1.55;
+  line-height: 1.5;
 }
 
 /* Interactive process phases */
@@ -1869,17 +1791,6 @@ a {
 }
 
 @media (max-width: 720px) {
-  .philosophy-section {
-    padding: 64px 0;
-  }
-  .philosophy-pillars {
-    grid-template-columns: 1fr;
-  }
-  .philosophy-cta-box {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 22px;
-  }
   .process-tab {
     flex-direction: column;
     gap: 6px;
