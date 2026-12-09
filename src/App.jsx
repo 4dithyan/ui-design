@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import Lenis from 'lenis';
 import HelixRibbonHero from './components/HelixRibbonHero.jsx';
 import RandomLetterSwap from './components/RandomLetterSwap.jsx';
+import ProjectEnquiry from './components/ProjectEnquiry.jsx';
 import { ZoomParallax } from './components/ui/zoom-parallax.tsx';
 
 const PARALLAX_IMAGES = [
@@ -243,9 +244,8 @@ const FAQS = [
 ];
 
 export default function App() {
-  const [formStatus, setFormStatus] = useState('');
   const [isIsland, setIsIsland] = useState(false);
-  const [openFaq, setOpenFaq] = useState(0);
+  const [openFaq, setOpenFaq] = useState(-1);
   const [activePhase, setActivePhase] = useState(0);
 
   useEffect(() => {
@@ -324,15 +324,6 @@ export default function App() {
     counters.forEach((c) => observer.observe(c));
     return () => observer.disconnect();
   }, []);
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    const name = e.currentTarget.elements.name.value.trim();
-    setFormStatus(
-      `Thanks, ${name || 'there'}! Your free audit request has been received. We'll reach out within 24 hours.`
-    );
-    e.currentTarget.reset();
-  };
 
   return (
     <div id="top">
@@ -589,7 +580,7 @@ export default function App() {
 
         <section className="faq-section" id="faq">
           <div className="container">
-            <div className="section-header reveal-up">
+            <div className="section-header">
               <span className="section-eyebrow">FAQ</span>
               <h2 className="section-title">Questions business owners ask us.</h2>
             </div>
@@ -597,18 +588,28 @@ export default function App() {
               {FAQS.map((item, idx) => {
                 const isOpen = openFaq === idx;
                 return (
-                  <div key={item.q} className={`faq-item reveal-up${isOpen ? ' is-open' : ''}`} style={{ '--delay': `${idx * 50}ms` }}>
-                    <button
-                      type="button"
-                      className="faq-trigger"
-                      aria-expanded={isOpen}
-                      onClick={() => setOpenFaq(isOpen ? -1 : idx)}
+                  <div key={item.q} className="faq-item">
+                    <h3>
+                      <button
+                        type="button"
+                        className="faq-trigger"
+                        aria-expanded={isOpen}
+                        aria-controls={`faq-answer-${idx}`}
+                        onClick={() => setOpenFaq((current) => current === idx ? -1 : idx)}
+                      >
+                        <span>{item.q}</span>
+                        <span className="faq-icon" aria-hidden="true">{isOpen ? '−' : '+'}</span>
+                      </button>
+                    </h3>
+                    <div
+                      className="faq-panel"
+                      id={`faq-answer-${idx}`}
+                      data-open={isOpen}
+                      inert={!isOpen}
                     >
-                      <span>{item.q}</span>
-                      <span className="faq-icon" aria-hidden="true">{isOpen ? '−' : '+'}</span>
-                    </button>
-                    <div className="faq-panel" hidden={!isOpen}>
-                      <p>{item.a}</p>
+                      <div className="faq-panel-inner">
+                        <p>{item.a}</p>
+                      </div>
                     </div>
                   </div>
                 );
@@ -619,32 +620,7 @@ export default function App() {
 
         <section className="cta-section" id="contact">
           <div className="container">
-            <div className="cta-box reveal-scale">
-              <div className="cta-glow" aria-hidden="true" />
-              <span className="section-eyebrow light">Start a Project</span>
-              <h2 className="cta-title">Ready to grow your brand?</h2>
-              <p className="cta-desc">
-                Tell us about your goals—whether it's ranking #1 on Google, launching a new website, or scaling your digital presence.
-              </p>
-
-              <form className="cta-form" onSubmit={handleSubmit}>
-                <input type="text" name="name" placeholder="Your Name" required aria-label="Your Name" />
-                <input type="email" name="email" placeholder="Work Email" required aria-label="Work Email" />
-                <select name="service" aria-label="Service Needed">
-                  <option value="seo">SEO &amp; Organic Growth</option>
-                  <option value="web">Website Building</option>
-                  <option value="design">UI/UX &amp; Branding</option>
-                  <option value="marketing">Performance Marketing</option>
-                </select>
-                <button type="submit" className="btn btn-sky">
-                  <span>Get Free Audit</span>
-                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <path d="M3.333 8h9.334M8.667 4l4 4-4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </button>
-              </form>
-              <p className="form-status" role="status" aria-live="polite">{formStatus}</p>
-            </div>
+            <ProjectEnquiry />
           </div>
         </section>
       </main>
