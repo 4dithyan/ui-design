@@ -93,6 +93,9 @@ const CSS = [
   '.hrh-root img{max-width:none;display:block}',
   ".hrh-stage{position:sticky;top:0;overflow:hidden;color:var(--hrh-fg);background:var(--hrh-bg);--hrh-g:clamp(16px,2.2vw,32px);font-family:'Inter Tight',ui-sans-serif,system-ui,sans-serif}",
   '.hrh-view{position:absolute;inset:0;perspective-origin:50% 50%}',
+  '.hrh-stage>.hrh-view{height:var(--hrh-viewport)}',
+  '.hrh-stage>.hrh-foot{bottom:var(--hrh-services-overflow,0px)}',
+  '.hrh-services-anchor{position:absolute;top:var(--hrh-scroll-run);left:0;pointer-events:none}',
   '.hrh-scene{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}',
   '.hrh-screw,.hrh-group{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d}',
   '.hrh-slice{position:absolute;left:0;top:0;transform-origin:0 0;background-repeat:no-repeat;backface-visibility:hidden}',
@@ -118,9 +121,14 @@ const CSS = [
   '.hrh-bio{margin:0;max-width:26em;font-size:clamp(14px,1.3vw,19px);font-weight:600;line-height:1.28;letter-spacing:-0.01em;color:#567790}',
   '.hrh-hint{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;line-height:1;white-space:nowrap;color:#002846}',
   '.hrh-count{position:absolute;left:0;top:0;z-index:3;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;line-height:1;white-space:nowrap;color:#567790}',
+  '.hrh-services-intro{position:absolute;z-index:6;opacity:0;pointer-events:none;color:#002846}',
+  '.hrh-services-eyebrow{display:block;margin-bottom:8px;color:#5eb2f2;font-size:clamp(11px,1vw,13px);font-weight:700;line-height:1;text-transform:uppercase;letter-spacing:.1em}',
+  ".hrh-services-title{max-width:760px;margin:0;font-family:'Plus Jakarta Sans','Inter Tight',ui-sans-serif,system-ui,sans-serif;font-size:clamp(25px,3vw,42px);font-weight:800;line-height:1.08;letter-spacing:-.035em}",
+  '.hrh-services-desc{max-width:36ch;margin:10px 0 0;color:#567790;font-size:clamp(13px,1.15vw,17px);font-weight:500;line-height:1.45}',
+  '@media (min-width:1000px){.hrh-services-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,30%);align-items:end;gap:32px}.hrh-services-desc{margin:0 0 2px;justify-self:end;border-left:2px solid #5eb2f2;padding-left:16px}}',
   '.hrh-grid{position:absolute;inset:0;z-index:5;pointer-events:none}',
   '.hrh-card{position:absolute;left:0;top:0;opacity:0}',
-  '@media (max-width:719px){.hrh-grid .rmc-ghost-a{padding:12px}.hrh-grid .rmc-ghost-a .rmc-head{display:block}.hrh-grid .rmc-ghost-a .rmc-t,.hrh-grid .rmc-live .rmc-t{font-size:15px !important}.hrh-grid .rmc-ghost-a .rmc-a,.hrh-grid .rmc-live .rmc-a{font-size:10px}.hrh-grid .rmc-ghost-a .rmc-gbtn,.hrh-grid .rmc-btn,.hrh-grid .rmc-btnshadow{display:none}.hrh-grid .rmc-card{border-radius:14px}}',
+  '@media (max-width:719px){.hrh-services-title{font-size:clamp(22px,7vw,30px)}.hrh-services-desc{margin-top:7px;line-height:1.35}.hrh-grid .rmc-ghost-a{padding:12px}.hrh-grid .rmc-ghost-a .rmc-head{display:block}.hrh-grid .rmc-ghost-a .rmc-t,.hrh-grid .rmc-live .rmc-t{font-size:15px !important}.hrh-grid .rmc-ghost-a .rmc-a,.hrh-grid .rmc-live .rmc-a{font-size:10px}.hrh-grid .rmc-ghost-a .rmc-gbtn,.hrh-grid .rmc-btn,.hrh-grid .rmc-btnshadow{display:none}.hrh-grid .rmc-card{border-radius:14px}}',
   '.hrh-card-img{position:relative;overflow:hidden;background:#ffffff;border-radius:10px;border:1px solid rgba(0,40,70,0.12);box-shadow:0 10px 28px rgba(0,40,70,0.08)}',
   '.hrh-card-img img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}',
   '.hrh-cap{display:flex;justify-content:space-between;padding-top:10px;font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;line-height:1;color:#002846}',
@@ -155,6 +163,9 @@ export default function HelixRibbonHero({
   count = '( 12 case studies )',
   bio = 'A modern digital agency helping brands grow through SEO, custom website building, and smart digital solutions.',
   scrollHint = 'Scroll to explore',
+  servicesEyebrow = 'What We Do',
+  servicesTitle = 'Websites, SEO & digital systems built to convert.',
+  servicesDescription = 'Every project starts with one question: what should this website get people to do? Then we build it to do exactly that.',
   background = '#002846',
   foreground = '#f8fbfe',
   autoPlay = false,
@@ -176,6 +187,7 @@ export default function HelixRibbonHero({
   const countRef = React.useRef(null);
   const footRef = React.useRef(null);
   const gridRef = React.useRef(null);
+  const servicesIntroRef = React.useRef(null);
 
   const ribbon = projects.slice(0, 12).reverse();
   const tiles = projects.slice(0, 6);
@@ -217,6 +229,7 @@ export default function HelixRibbonHero({
     const countEl = countRef.current;
     const foot = footRef.current;
     const grid = gridRef.current;
+    const servicesIntro = servicesIntroRef.current;
     if (
       !ready ||
       !root ||
@@ -232,7 +245,8 @@ export default function HelixRibbonHero({
       !port ||
       !countEl ||
       !foot ||
-      !grid
+      !grid ||
+      !servicesIntro
     )
       return;
 
@@ -264,7 +278,7 @@ export default function HelixRibbonHero({
 
     const layout = () => {
       const W = stage.clientWidth;
-      const H = stage.clientHeight;
+      const H = view.clientHeight;
       if (!W || !H) return;
       L.W = W;
       L.H = H;
@@ -379,16 +393,24 @@ export default function HelixRibbonHero({
       const gy = mobile ? 22 : Math.round(g * 1.2);
       const navEl = stage.querySelector('.hrh-nav');
       const navH = navEl ? navEl.offsetHeight : 64;
+      const introTop = Math.max(navH + (mobile ? 10 : 14), mobile ? 76 : 88);
+      servicesIntro.style.left = px(g);
+      servicesIntro.style.top = px(introTop);
+      servicesIntro.style.width = px(W - 2 * g);
+      const introH = servicesIntro.offsetHeight;
+      const introGap = mobile ? 20 : 28;
+      const gridTop = introTop + introH + introGap;
       L.cols = cols;
+      const rows = Math.ceil(tiles.length / cols);
       L.tw = (W - 2 * g - (cols - 1) * gx) / cols;
       L.th = L.tw / 1.5;
-      const capRow = 22;
-      const rows = Math.ceil(tiles.length / cols);
-      L.gridH = rows * (L.th + capRow) + (rows - 1) * gy;
-      L.top = navH + (mobile ? 12 : g * 0.6);
+      L.gridH = rows * L.th + Math.max(0, rows - 1) * gy;
+      L.top = gridTop;
+      // Let the lower row scroll into view after the sticky reveal ends.
+      root.style.setProperty('--hrh-services-overflow', px(Math.max(0, gridTop + L.gridH + g - H)));
       L.slot = tiles.map((_, i) => ({
         x: g + (i % cols) * (L.tw + gx),
-        y: Math.floor(i / cols) * (L.th + capRow + gy),
+        y: Math.floor(i / cols) * (L.th + gy),
       }));
       cards.forEach((c) => {
         c.style.width = px(L.tw);
@@ -476,11 +498,13 @@ export default function HelixRibbonHero({
       }
 
       const scrollY = gridScroll(p);
-      const avail = H - L.top - L.g;
-      const landY = W < 720 ? H * 0.28 : H * 0.4;
-      const endY =
-        L.gridH <= avail ? L.top + (avail - L.gridH) / 2 : H - L.g - L.gridH;
-      const baseY = landY + (endY - landY) * scrollY;
+      const introT = calm
+        ? seg(p, PHASE.calmIn[0], PHASE.calmIn[1])
+        : easeOut(seg(p, PHASE.grid[1], PHASE.grid[1] + 0.09));
+      servicesIntro.style.opacity = String(introT);
+      servicesIntro.style.transform = calm ? '' : 'translateY(' + px((1 - introT) * -12) + ')';
+      const landY = Math.max(L.top, W < 720 ? H * 0.28 : H * 0.4);
+      const baseY = landY + (L.top - landY) * scrollY;
       for (let i = 0; i < cards.length; i++) {
         const el = cards[i];
         const slot = L.slot[i];
@@ -591,7 +615,8 @@ export default function HelixRibbonHero({
     window.addEventListener('scroll', onScroll, { passive: true });
 
     const ro = new ResizeObserver(() => layout());
-    ro.observe(stage);
+    ro.observe(view);
+    ro.observe(servicesIntro);
     layout();
     cur = auto ? 0 : target();
     draw(true);
@@ -607,7 +632,18 @@ export default function HelixRibbonHero({
       window.removeEventListener('keydown', onUser);
       window.removeEventListener('scroll', onScroll);
     };
-  }, [ready, reduced, autoPlay, greeting, name, ribbon.length, tiles.length]);
+  }, [
+    ready,
+    reduced,
+    autoPlay,
+    greeting,
+    name,
+    ribbon.length,
+    tiles.length,
+    servicesEyebrow,
+    servicesTitle,
+    servicesDescription,
+  ]);
 
   const letters = (text, delay0) =>
     Array.from(text).map((c, i) => (
@@ -766,8 +802,8 @@ export default function HelixRibbonHero({
   }, []);
 
   React.useEffect(() => {
-    const stage = stageRef.current;
-    if (!stage || reduced) return;
+    const view = viewRef.current;
+    if (!view || reduced) return;
     const st = wipeLive.current;
     let raf = 0;
     let last = performance.now();
@@ -783,8 +819,8 @@ export default function HelixRibbonHero({
       const wipeHeader = document.getElementById('wipe-header-overlay');
       const dtw = Math.min(0.05, (now - last) / 1000) * 0.55;
       last = now;
-      const w = stage.clientWidth;
-      const h = stage.clientHeight;
+      const w = view.clientWidth;
+      const h = view.clientHeight;
       if (!w || !h) return;
       const { L, p, charm: cs } = wipeGeo(w, h);
       const s = st.s;
@@ -890,10 +926,10 @@ export default function HelixRibbonHero({
   }, [reduced, wipeGeo, LIGHT_HEADLINES.length, DARK_HEADLINES.length]);
 
   const onWipeCharmDown = (e) => {
-    const stage = stageRef.current;
-    if (!stage) return;
+    const view = viewRef.current;
+    if (!view) return;
     e.currentTarget.setPointerCapture(e.pointerId);
-    const r = stage.getBoundingClientRect();
+    const r = view.getBoundingClientRect();
     const { p } = wipeGeo(r.width, r.height);
     const a = angleFrom(p, [e.clientX - r.left, e.clientY - r.top]);
     wipeLive.current.drag = { id: e.pointerId, to: a, hist: [[performance.now(), a]], moved: 0, x0: e.clientX, y0: e.clientY };
@@ -901,9 +937,9 @@ export default function HelixRibbonHero({
   };
   const onWipeCharmMove = (e) => {
     const d = wipeLive.current.drag;
-    const stage = stageRef.current;
-    if (!d || d.id !== e.pointerId || !stage) return;
-    const r = stage.getBoundingClientRect();
+    const view = viewRef.current;
+    if (!d || d.id !== e.pointerId || !view) return;
+    const r = view.getBoundingClientRect();
     const { p } = wipeGeo(r.width, r.height);
     const a = Math.max(-1.2, Math.min(1.2, angleFrom(p, [e.clientX - r.left, e.clientY - r.top])));
     d.to = a;
@@ -934,7 +970,9 @@ export default function HelixRibbonHero({
       ref={rootRef}
       className={'hrh-root' + (className ? ' ' + className : '')}
       style={{
-        height: 'calc(' + height + ' * ' + (screens + 1) + ')',
+        height: 'calc(var(--hrh-scroll-run) + var(--hrh-viewport) + var(--hrh-services-overflow, 0px))',
+        '--hrh-viewport': height,
+        '--hrh-scroll-run': `calc(${height} * ${screens})`,
         '--hrh-bg': background,
         '--hrh-fg': foreground,
       }}
@@ -949,7 +987,11 @@ export default function HelixRibbonHero({
           border: 1px solid rgba(255, 255, 255, 0.16) !important;
         }
       `}</style>
-      <div ref={stageRef} className="hrh-stage" style={{ height, width: '100%' }}>
+      <span id="services" className="hrh-services-anchor" aria-hidden="true" />
+      <div ref={stageRef} className="hrh-stage" style={{
+        height: 'calc(var(--hrh-viewport) + var(--hrh-services-overflow, 0px))',
+        width: '100%',
+      }}>
         <BackgroundBoxes stageRef={stageRef} />
         <div ref={viewRef} className="hrh-view" style={{ zIndex: 2 }}>
           <div
@@ -1107,7 +1149,15 @@ export default function HelixRibbonHero({
           </span>
         </div>
 
-        <div ref={gridRef} id="services" className="hrh-grid">
+        <div ref={servicesIntroRef} className="hrh-services-intro">
+          <div>
+            <span className="hrh-services-eyebrow">{servicesEyebrow}</span>
+            <h2 className="hrh-services-title">{servicesTitle}</h2>
+          </div>
+          <p className="hrh-services-desc">{servicesDescription}</p>
+        </div>
+
+        <div ref={gridRef} className="hrh-grid">
           {tiles.map((pr, i) => {
             const detail = SERVICE_DETAILS[i % SERVICE_DETAILS.length];
             return (

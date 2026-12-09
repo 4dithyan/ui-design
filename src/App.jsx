@@ -410,18 +410,6 @@ export default function App() {
       />
 
       <main>
-        <section className="ribbon-intro-section" id="services">
-          <div className="container">
-            <div className="section-header reveal-up">
-              <span className="section-eyebrow">What We Do</span>
-              <h2 className="section-title">Websites, SEO &amp; digital systems built to convert.</h2>
-              <p className="section-desc">
-                Every project starts with one question: what should this website get people to do? Then we build it to do exactly that.
-              </p>
-            </div>
-          </div>
-        </section>
-
         <section className="marquee-section" id="marquee" aria-label="Core capabilities">
           <div className="marquee-track">
             {[0, 1].map((dup) => (
