@@ -5,7 +5,7 @@
 .enquiry-shell {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
-  width: min(100%, 1080px);
+  width: 100%;
   height: clamp(420px, 68svh, 535px);
   margin-inline: auto;
   color: var(--navy);
