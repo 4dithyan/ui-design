@@ -121,14 +121,13 @@ const CSS = [
   '.hrh-bio{margin:0;max-width:26em;font-size:clamp(14px,1.3vw,19px);font-weight:600;line-height:1.28;letter-spacing:-0.01em;color:#567790}',
   '.hrh-hint{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;line-height:1;white-space:nowrap;color:#002846}',
   '.hrh-count{position:absolute;left:0;top:0;z-index:3;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;line-height:1;white-space:nowrap;color:#567790}',
-  '.hrh-services-intro{position:absolute;z-index:6;opacity:0;pointer-events:none;color:#002846}',
-  '.hrh-services-eyebrow{display:block;margin-bottom:8px;color:#5eb2f2;font-size:clamp(11px,1vw,13px);font-weight:700;line-height:1;text-transform:uppercase;letter-spacing:.1em}',
-  ".hrh-services-title{max-width:760px;margin:0;font-family:'Plus Jakarta Sans','Inter Tight',ui-sans-serif,system-ui,sans-serif;font-size:clamp(25px,3vw,42px);font-weight:800;line-height:1.08;letter-spacing:-.035em}",
-  '.hrh-services-desc{max-width:36ch;margin:10px 0 0;color:#567790;font-size:clamp(13px,1.15vw,17px);font-weight:500;line-height:1.45}',
+  ".hrh-services-intro{position:absolute;z-index:6;opacity:0;pointer-events:none;color:var(--navy);font-family:'Inter',system-ui,sans-serif}",
+  '.hrh-services-intro .section-title{max-width:760px;margin:0}',
+  '.hrh-services-desc{max-width:36ch;margin:10px 0 0}',
   '@media (min-width:1000px){.hrh-services-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,30%);align-items:end;gap:32px}.hrh-services-desc{margin:0 0 2px;justify-self:end;border-left:2px solid #5eb2f2;padding-left:16px}}',
   '.hrh-grid{position:absolute;inset:0;z-index:5;pointer-events:none}',
   '.hrh-card{position:absolute;left:0;top:0;opacity:0}',
-  '@media (max-width:719px){.hrh-services-title{font-size:clamp(22px,7vw,30px)}.hrh-services-desc{margin-top:7px;line-height:1.35}.hrh-grid .rmc-ghost-a{padding:12px}.hrh-grid .rmc-ghost-a .rmc-head{display:block}.hrh-grid .rmc-ghost-a .rmc-t,.hrh-grid .rmc-live .rmc-t{font-size:15px !important}.hrh-grid .rmc-ghost-a .rmc-a,.hrh-grid .rmc-live .rmc-a{font-size:10px}.hrh-grid .rmc-ghost-a .rmc-gbtn,.hrh-grid .rmc-btn,.hrh-grid .rmc-btnshadow{display:none}.hrh-grid .rmc-card{border-radius:14px}}',
+  '@media (max-width:719px){.hrh-services-desc{margin-top:7px}.hrh-grid .rmc-ghost-a{padding:12px}.hrh-grid .rmc-ghost-a .rmc-head{display:block}.hrh-grid .rmc-ghost-a .rmc-t,.hrh-grid .rmc-live .rmc-t{font-size:15px !important}.hrh-grid .rmc-ghost-a .rmc-a,.hrh-grid .rmc-live .rmc-a{font-size:10px}.hrh-grid .rmc-ghost-a .rmc-gbtn,.hrh-grid .rmc-btn,.hrh-grid .rmc-btnshadow{display:none}.hrh-grid .rmc-card{border-radius:14px}}',
   '.hrh-card-img{position:relative;overflow:hidden;background:#ffffff;border-radius:10px;border:1px solid rgba(0,40,70,0.12);box-shadow:0 10px 28px rgba(0,40,70,0.08)}',
   '.hrh-card-img img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}',
   '.hrh-cap{display:flex;justify-content:space-between;padding-top:10px;font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;line-height:1;color:#002846}',
@@ -1151,10 +1150,10 @@ export default function HelixRibbonHero({
 
         <div ref={servicesIntroRef} className="hrh-services-intro">
           <div>
-            <span className="hrh-services-eyebrow">{servicesEyebrow}</span>
-            <h2 className="hrh-services-title">{servicesTitle}</h2>
+            <span className="section-eyebrow">{servicesEyebrow}</span>
+            <h2 className="section-title">{servicesTitle}</h2>
           </div>
-          <p className="hrh-services-desc">{servicesDescription}</p>
+          <p className="section-desc hrh-services-desc">{servicesDescription}</p>
         </div>
 
         <div ref={gridRef} className="hrh-grid">
@@ -1220,10 +1219,10 @@ export default function HelixRibbonHero({
                     0{activeService.index}
                   </span>
                   <div>
-                    <h3 style={{ margin: 0, fontSize: 'clamp(1.35rem, 2.5vw, 1.75rem)', lineHeight: 1.15, color: '#002846' }}>
+                    <h3 style={{ margin: 0, fontSize: 'var(--type-subheading)', lineHeight: 'var(--leading-subheading)', color: '#002846' }}>
                       {activeService.title}
                     </h3>
-                    <p style={{ margin: '0.35rem 0 0', fontSize: '0.95rem', color: '#567790' }}>
+                    <p className="section-desc" style={{ margin: '0.35rem 0 0' }}>
                       {activeService.desc}
                     </p>
                   </div>
@@ -1265,7 +1264,7 @@ export default function HelixRibbonHero({
                 </button>
               </div>
 
-              <p style={{ margin: '0 0 1.5rem', fontSize: '1.05rem', color: '#002846', lineHeight: 1.6 }}>
+              <p className="section-desc" style={{ margin: '0 0 1.5rem', color: '#002846' }}>
                 {activeService.fullDesc}
               </p>
 
