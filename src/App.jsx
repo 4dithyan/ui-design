@@ -134,7 +134,6 @@ const PROMISES = [
 const PROCESS_STEPS = [
   {
     step: '01',
-    phaseLabel: 'PHASE 01 OF 04',
     title: 'Discover',
     subtitle: 'Understanding Your Vision',
     desc: 'We dive deep into your goals, audience, and market. Before writing any code or drawing designs, we ensure complete clarity on what will make your project successful.',
@@ -147,7 +146,6 @@ const PROCESS_STEPS = [
   },
   {
     step: '02',
-    phaseLabel: 'PHASE 02 OF 04',
     title: 'Design',
     subtitle: 'Crafting The Experience',
     desc: 'We design a conversion-focused homepage concept in 2–3 days and refine the full UI/UX system so every screen feels intuitive, modern, and unmistakably yours.',
@@ -160,7 +158,6 @@ const PROCESS_STEPS = [
   },
   {
     step: '03',
-    phaseLabel: 'PHASE 03 OF 04',
     title: 'Build',
     subtitle: 'Precision Development',
     desc: 'We engineer fast, clean, SEO-ready code with 90+ mobile PageSpeed, seamless CMS editing, and smart automations that save your team hours every week.',
@@ -173,7 +170,6 @@ const PROCESS_STEPS = [
   },
   {
     step: '04',
-    phaseLabel: 'PHASE 04 OF 04',
     title: 'Grow',
     subtitle: 'Driving Real Results',
     desc: 'Launch is just the beginning. We submit your site to search engines, monitor performance, and support your team with 3 months of free post-launch care.',
@@ -536,7 +532,24 @@ export default function App() {
               </p>
             </div>
 
-            <div className="process-tabs" role="tablist" aria-label="Project phases">
+            <div
+              className="process-tabs"
+              role="tablist"
+              aria-label="Project phases"
+              onKeyDown={(event) => {
+                const last = PROCESS_STEPS.length - 1;
+                const next = {
+                  ArrowLeft: activePhase === 0 ? last : activePhase - 1,
+                  ArrowRight: activePhase === last ? 0 : activePhase + 1,
+                  Home: 0,
+                  End: last,
+                }[event.key];
+                if (typeof next !== 'number') return;
+                event.preventDefault();
+                event.currentTarget.querySelectorAll('[role="tab"]')[next]?.focus();
+                setActivePhase(next);
+              }}
+            >
               {PROCESS_STEPS.map((item, idx) => {
                 const isActive = activePhase === idx;
                 return (
@@ -544,37 +557,44 @@ export default function App() {
                     key={item.step}
                     type="button"
                     role="tab"
+                    id={`process-tab-${item.step}`}
                     aria-selected={isActive}
-                    className={`process-tab${isActive ? ' is-active' : ''}`}
+                    aria-controls={`process-phase-${item.step}`}
+                    tabIndex={isActive ? 0 : -1}
+                    className="process-tab"
                     onClick={() => setActivePhase(idx)}
                   >
                     <span className="process-tab-step">{item.step}</span>
-                    <span className="process-tab-text">
-                      <strong>{item.title}</strong>
-                      <small>{item.subtitle}</small>
-                    </span>
+                    <span>{item.title}</span>
                   </button>
                 );
               })}
             </div>
 
-            <div className="process-detail-card reveal-up" role="tabpanel">
-              <div className="process-detail-main">
-                <span className="process-phase-badge">
-                  {PROCESS_STEPS[activePhase].phaseLabel} · {PROCESS_STEPS[activePhase].subtitle}
-                </span>
-                <h3 className="process-detail-title">{PROCESS_STEPS[activePhase].title}</h3>
-                <p className="process-detail-desc">{PROCESS_STEPS[activePhase].desc}</p>
+            {PROCESS_STEPS.map((item, idx) => (
+              <div
+                key={item.step}
+                className="process-phase"
+                id={`process-phase-${item.step}`}
+                role="tabpanel"
+                aria-labelledby={`process-tab-${item.step}`}
+                tabIndex={0}
+                hidden={idx !== activePhase}
+              >
+                <div className="process-detail">
+                  <div>
+                    <h3 className="process-detail-title">{item.subtitle}</h3>
+                    <p className="process-detail-desc">{item.desc}</p>
+                  </div>
+                  <div className="process-detail-deliverables">
+                    <h4 className="deliverables-label">What You Receive</h4>
+                    <ul>
+                      {item.deliverables.map((deliverable) => <li key={deliverable}>{deliverable}</li>)}
+                    </ul>
+                  </div>
+                </div>
               </div>
-              <div className="process-detail-deliverables">
-                <span className="deliverables-label">What You Receive</span>
-                <ul>
-                  {PROCESS_STEPS[activePhase].deliverables.map((d) => (
-                    <li key={d}>{d}</li>
-                  ))}
-                </ul>
-              </div>
-            </div>
+            ))}
           </div>
         </section>
 
