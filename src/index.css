@@ -1384,9 +1384,12 @@ a {
     display: flex;
   }
   .services-grid,
-  .work-grid,
-  .results-grid {
+  .work-grid {
     grid-template-columns: 1fr;
+  }
+  .results-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem 1rem;
   }
   .cta-box {
     padding: 40px 24px;

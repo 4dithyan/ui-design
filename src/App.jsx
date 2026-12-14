@@ -108,10 +108,10 @@ const SERVICES = [
 ];
 
 const METRICS = [
-  { count: 150, decimals: 0, suffix: '+', label: 'Projects Delivered' },
-  { count: 3.2, decimals: 1, suffix: 'x', label: 'Avg. Traffic Growth' },
-  { count: 99, decimals: 0, suffix: '%', label: 'Client Retention' },
-  { count: 40, decimals: 0, suffix: '+', label: 'Global Brands' },
+  { count: 12.8, decimals: 1, suffix: 'M+', label: 'Ad Views Delivered' },
+  { count: 4.5, decimals: 1, suffix: 'M+', label: 'People Reached' },
+  { count: 7300, decimals: 0, suffix: '+', label: 'Customer Enquiries' },
+  { count: 916, decimals: 0, suffix: '+', label: 'Tracked Purchases' },
 ];
 
 const PROMISES = [
@@ -406,7 +406,6 @@ export default function App() {
         <section className="philosophy-section" id="philosophy" aria-labelledby="philosophy-title">
           <div className="container philosophy-grid">
             <div>
-              <span className="section-eyebrow">Studio Philosophy</span>
               <h2 className="section-title philosophy-title" id="philosophy-title">
                 Can your website turn a visit into a lead?
               </h2>
@@ -435,7 +434,6 @@ export default function App() {
         <section className="promises-section" id="promises" aria-labelledby="promises-title">
           <div className="container promises-layout">
             <div className="section-header">
-              <span className="section-eyebrow">The Growvity Promise</span>
               <h2 className="section-title" id="promises-title">Know what you’ll get before you sign.</h2>
               <p className="section-desc">
                 See the design, know how fast your site will be, and get help once it’s live.
@@ -480,7 +478,6 @@ export default function App() {
         <section className="showcase-section" id="showcase">
           <div className="container">
             <div className="section-header reveal-up" style={{ marginBottom: '2rem' }}>
-              <span className="section-eyebrow">Selected Craft</span>
               <h2 className="section-title">Digital experiences built to stand out.</h2>
               <p className="section-desc">
                 Scroll through a glimpse of the interfaces, systems, and brand worlds we engineer for ambitious teams.
@@ -493,7 +490,6 @@ export default function App() {
         <section className="process-section" id="process">
           <div className="container">
             <div className="section-header reveal-up">
-              <span className="section-eyebrow">Our Process</span>
               <h2 className="section-title">How We Work Together.</h2>
               <p className="section-desc">
                 A transparent, collaborative four-step journey designed to turn your ideas into a high-performing digital product with complete clarity at every stage.
@@ -569,7 +565,6 @@ export default function App() {
         <section className="faq-section" id="faq">
           <div className="container">
             <div className="section-header">
-              <span className="section-eyebrow">FAQ</span>
               <h2 className="section-title">Questions business owners ask us.</h2>
             </div>
             <div className="faq-list">
