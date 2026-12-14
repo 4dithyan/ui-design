@@ -2137,3 +2137,152 @@ a {
   font-weight: 600;
   text-decoration: none;
 }
+
+/* ==========================================================================
+   Redesigned Footer & Policy Modal
+   ========================================================================== */
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr 0.8fr 1.2fr;
+  gap: 2.5rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid rgba(186, 221, 239, 0.14);
+}
+
+@media (max-width: 900px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+}
+
+.footer-col-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sky);
+  margin: 0 0 0.9rem 0;
+}
+
+.footer-col-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.footer-col-links a,
+.footer-text-btn {
+  color: rgba(248, 251, 254, 0.78);
+  text-decoration: none;
+  font-size: 0.92rem;
+  background: none;
+  border: none;
+  padding: 0;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.footer-col-links a:hover,
+.footer-text-btn:hover {
+  color: #ffffff;
+}
+
+.footer-wa-note {
+  font-size: 0.86rem;
+  color: rgba(248, 251, 254, 0.72);
+  margin: 0 0 0.85rem 0;
+  line-height: 1.5;
+}
+
+.footer-wa-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.65rem 1.1rem;
+  border-radius: 999px;
+  background: var(--sky);
+  color: var(--navy-deep);
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.footer-wa-btn:hover {
+  transform: translateY(-1px);
+  opacity: 0.94;
+}
+
+.footer-bottom {
+  padding-top: 1.5rem;
+  font-size: 0.84rem;
+  color: rgba(248, 251, 254, 0.58);
+}
+
+.policy-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 26, 46, 0.72);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.policy-modal {
+  background: var(--surface);
+  color: var(--navy-deep);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  max-width: 600px;
+  width: 100%;
+  padding: 1.75rem;
+}
+
+.policy-modal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.policy-modal-top h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: var(--navy-deep);
+}
+
+.policy-modal-close {
+  border: none;
+  border-radius: 999px;
+  background: var(--navy);
+  color: #ffffff;
+  padding: 0.4rem 0.95rem;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.policy-modal-body p {
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--storm);
+  margin: 0 0 0.9rem 0;
+}
+
+.policy-modal-body strong {
+  color: var(--navy-deep);
+}

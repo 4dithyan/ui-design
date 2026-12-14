@@ -230,6 +230,7 @@ export default function App() {
   const [openFaq, setOpenFaq] = useState(-1);
   const [activePhase, setActivePhase] = useState(0);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [policyModal, setPolicyModal] = useState(null);
 
   useEffect(() => {
     const lenis = new Lenis({
@@ -678,22 +679,86 @@ export default function App() {
       </main>
 
       <footer className="site-footer">
-        <div className="container footer-inner">
+        <div className="container footer-grid">
           <div className="footer-brand">
             <img src="/LOGO/logo-01.webp" alt="Growvity" className="footer-logo" height="44" />
             <p>Modern digital agency crafting SEO, high-speed websites, and scalable growth systems.</p>
           </div>
-          <div className="footer-links">
-            <a href="#top">Home</a>
-            <a href="#services">Services</a>
-            <a href="#results">Results</a>
-            <a href="#contact">Contact</a>
+
+          <div className="footer-col">
+            <h4 className="footer-col-title">Explore</h4>
+            <div className="footer-col-links">
+              <a href="#top">Home</a>
+              <a href="#services">Services</a>
+              <a href="#results">Results</a>
+              <a href="#case-studies">Reports</a>
+              <a href="#process">Process</a>
+              <a href="#faq">FAQ</a>
+            </div>
           </div>
-          <div className="footer-copy">
-            &copy; {new Date().getFullYear()} Growvity Digital Agency. All rights reserved.
+
+          <div className="footer-col">
+            <h4 className="footer-col-title">Legal</h4>
+            <div className="footer-col-links">
+              <button type="button" className="footer-text-btn" onClick={() => setPolicyModal('privacy')}>
+                Privacy Policy
+              </button>
+              <button type="button" className="footer-text-btn" onClick={() => setPolicyModal('terms')}>
+                Terms of Service
+              </button>
+            </div>
+          </div>
+
+          <div className="footer-col">
+            <h4 className="footer-col-title">WhatsApp Support</h4>
+            <p className="footer-wa-note">Direct project enquiries &amp; support (WhatsApp only)</p>
+            <a
+              href="https://wa.me/916235603789?text=Hi%20Growvity%20Team%2C%20I%20visited%20your%20website%20and%20would%20like%20to%20discuss%20a%20project%20enquiry."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-wa-btn"
+            >
+              Chat on WhatsApp · +91 62356 03789
+            </a>
           </div>
         </div>
+        <div className="container footer-bottom">
+          <span>&copy; {new Date().getFullYear()} Growvity Digital Agency. All rights reserved.</span>
+        </div>
       </footer>
+
+      {policyModal && (
+        <div
+          className="policy-modal-backdrop"
+          onClick={() => setPolicyModal(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={policyModal === 'privacy' ? 'Privacy Policy' : 'Terms of Service'}
+        >
+          <div className="policy-modal" onClick={(e) => e.stopPropagation()}>
+            <div className="policy-modal-top">
+              <h3>{policyModal === 'privacy' ? 'Privacy Policy' : 'Terms of Service'}</h3>
+              <button type="button" className="policy-modal-close" onClick={() => setPolicyModal(null)}>
+                Close
+              </button>
+            </div>
+            {policyModal === 'privacy' ? (
+              <div className="policy-modal-body">
+                <p><strong>What we collect:</strong> When you submit a project enquiry or message us on WhatsApp, we collect only the details you voluntarily provide—such as your name, business name, contact information, and project requirements.</p>
+                <p><strong>How we collect it:</strong> Information is collected strictly through our Project Enquiry form or when you initiate a conversation with us on WhatsApp (+91 62356 03789). We do not use intrusive third-party tracking to harvest personal data.</p>
+                <p><strong>How we use it:</strong> Your information is used solely to understand your project, prepare proposals, and communicate with you. We never sell, rent, or share your data with third parties.</p>
+                <p><strong>Questions or data removal:</strong> Message us anytime on WhatsApp at +91 62356 03789 to update or delete your enquiry details.</p>
+              </div>
+            ) : (
+              <div className="policy-modal-body">
+                <p><strong>Scope of services:</strong> All website, SEO, UI/UX, and performance marketing engagements are governed by a clear written scope, timeline, and deliverables agreed upon before work begins.</p>
+                <p><strong>Confidentiality:</strong> Client campaign data, analytics, and business details shared with Growvity are kept strictly confidential. Any performance reports showcased are anonymized.</p>
+                <p><strong>Contact:</strong> For any questions regarding these terms, reach out via WhatsApp at +91 62356 03789.</p>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
