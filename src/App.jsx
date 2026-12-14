@@ -325,6 +325,10 @@ export default function App() {
               <RandomLetterSwap label="Results" staggerDuration={0.025} />
             </a>
             <span className="di-sep" aria-hidden="true">/</span>
+            <a href="#case-studies" className="di-link">
+              <RandomLetterSwap label="Reports" staggerDuration={0.025} />
+            </a>
+            <span className="di-sep" aria-hidden="true">/</span>
             <a href="#contact" className="di-link">
               <RandomLetterSwap label="Contact" staggerDuration={0.025} />
             </a>

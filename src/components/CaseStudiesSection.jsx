@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
+import CrumpledPaperReveal from './ui/CrumpledPaperReveal.tsx';
 import './case-studies.css';
 
 const CASE_STUDIES = [
@@ -13,30 +14,10 @@ const CASE_STUDIES = [
     plainEnglish:
       'Out of ₹1,32,672 total ad spend, the primary messaging campaign generated 6,519 direct customer conversations at just ₹14.47 each, while awareness campaigns reached over 2.37 million people and delivered 9.09 million total ad views.',
     metrics: [
-      {
-        label: 'Messaging Conversations',
-        value: '6,519',
-        note: 'Top campaign alone (6,695 total)',
-        highlight: true,
-      },
-      {
-        label: 'Cost Per Conversation',
-        value: '₹14.47',
-        note: 'Highly efficient lead cost',
-        highlight: true,
-      },
-      {
-        label: 'Overall Ad Spend',
-        value: '₹1,32,672',
-        note: 'Across 10 active campaigns',
-        highlight: false,
-      },
-      {
-        label: 'Total Ad Views (Impressions)',
-        value: '9.09M',
-        note: '2.37M+ unique people reached',
-        highlight: false,
-      },
+      { label: 'Messaging Conversations', value: '6,519', note: 'Top campaign alone (6,695 total)', highlight: true },
+      { label: 'Cost Per Conversation', value: '₹14.47', note: 'Highly efficient lead cost', highlight: true },
+      { label: 'Overall Ad Spend', value: '₹1,32,672', note: 'Across 10 active campaigns', highlight: false },
+      { label: 'Total Ad Views (Impressions)', value: '9.09M', note: '2.37M+ unique people reached', highlight: false },
     ],
     image: '/images/reports/report-scale-messaging.webp',
     imageAlt: 'Anonymized Meta Ads Performance Table showing 6,519 messaging conversations and 9.09M impressions',
@@ -52,30 +33,10 @@ const CASE_STUDIES = [
     plainEnglish:
       'With ₹57,741 invested across 21 campaigns, the ads reached 205,640 people and generated 916+ tracked website purchases. The top-performing campaign delivered 489 purchases at ₹59.24 each, while the most cost-efficient ad set achieved purchases at ₹33.43.',
     metrics: [
-      {
-        label: 'Top Campaign Purchases',
-        value: '489',
-        note: '916+ purchases across top rows',
-        highlight: true,
-      },
-      {
-        label: 'Best Cost Per Purchase',
-        value: '₹33.43',
-        note: 'Top campaign avg: ₹59.24',
-        highlight: true,
-      },
-      {
-        label: 'Total Ad Spend',
-        value: '₹57,741',
-        note: 'Across 21 ad campaigns',
-        highlight: false,
-      },
-      {
-        label: 'Unique People Reached',
-        value: '205,640',
-        note: '533,305 total ad views',
-        highlight: false,
-      },
+      { label: 'Top Campaign Purchases', value: '489', note: '916+ purchases across top rows', highlight: true },
+      { label: 'Best Cost Per Purchase', value: '₹33.43', note: 'Top campaign avg: ₹59.24', highlight: true },
+      { label: 'Total Ad Spend', value: '₹57,741', note: 'Across 21 ad campaigns', highlight: false },
+      { label: 'Unique People Reached', value: '205,640', note: '533,305 total ad views', highlight: false },
     ],
     image: '/images/reports/report-website-purchases.webp',
     imageAlt: 'Anonymized Meta Ads Manager report showing website purchases and cost per purchase',
@@ -91,30 +52,10 @@ const CASE_STUDIES = [
     plainEnglish:
       'On a total spend of ₹27,034, these 6 campaigns delivered 3.21 million ad views to 1.97 million unique people—at just ₹3.70 to ₹4.10 per 1,000 people reached—while also sparking 643 direct customer conversations starting at ₹21.90 each.',
     metrics: [
-      {
-        label: 'Total Conversations Started',
-        value: '643',
-        note: 'Starting at ₹21.90 per chat',
-        highlight: true,
-      },
-      {
-        label: 'Cost Per 1,000 Reached',
-        value: '₹3.70',
-        note: 'Ultra-low awareness cost',
-        highlight: true,
-      },
-      {
-        label: 'Total Ad Spend',
-        value: '₹27,034',
-        note: 'Across 6 focused campaigns',
-        highlight: false,
-      },
-      {
-        label: 'Total Ad Views (Impressions)',
-        value: '3.21M',
-        note: '1.97M unique people reached',
-        highlight: false,
-      },
+      { label: 'Total Conversations Started', value: '643', note: 'Starting at ₹21.90 per chat', highlight: true },
+      { label: 'Cost Per 1,000 Reached', value: '₹3.70', note: 'Ultra-low awareness cost', highlight: true },
+      { label: 'Total Ad Spend', value: '₹27,034', note: 'Across 6 focused campaigns', highlight: false },
+      { label: 'Total Ad Views (Impressions)', value: '3.21M', note: '1.97M unique people reached', highlight: false },
     ],
     image: '/images/reports/report-messaging-reach.webp',
     imageAlt: 'Anonymized Meta Ads Manager report showing 3.21M impressions and 643 messaging conversations',
@@ -122,10 +63,24 @@ const CASE_STUDIES = [
 ];
 
 export default function CaseStudiesSection() {
-  const [activeId, setActiveId] = useState(CASE_STUDIES[0].id);
+  const [activeIdx, setActiveIdx] = useState(0);
   const [modalOpen, setModalOpen] = useState(false);
 
-  const active = CASE_STUDIES.find((c) => c.id === activeId) || CASE_STUDIES[0];
+  const sheets = useMemo(
+    () =>
+      CASE_STUDIES.map((c) => ({
+        kind: 'photo',
+        label: c.title,
+        image: c.image,
+        alt: c.imageAlt,
+        caption: c.title,
+        date: `${c.badge} · ${c.objective}`,
+        paper: '#ffffff',
+      })),
+    [],
+  );
+
+  const active = CASE_STUDIES[activeIdx] || CASE_STUDIES[0];
 
   return (
     <section className="case-studies-section" id="case-studies" aria-labelledby="case-studies-title">
@@ -136,20 +91,29 @@ export default function CaseStudiesSection() {
             Real campaign numbers, explained simply.
           </h2>
           <p className="section-desc">
-            Every report below comes directly from live Meta Ads Manager dashboards. We translate the raw
-            numbers into clear business outcomes—what the campaign was built to do and what it achieved.
+            Hover or tap any crumpled report below to smooth it out in 3D, or switch tabs to read
+            what each campaign was built to do and what the numbers mean.
           </p>
         </div>
 
-        <div className="case-studies-tabs" role="tablist" aria-label="Campaign case studies">
-          {CASE_STUDIES.map((study) => (
+        <CrumpledPaperReveal
+          sheets={sheets}
+          height="clamp(360px, 52vh, 520px)"
+          hint="Hover a report to smooth it out · click to keep it open"
+          onOpenChange={(idx) => {
+            if (idx >= 0) setActiveIdx(idx);
+          }}
+        />
+
+        <div className="case-studies-tabs" role="tablist" aria-label="Campaign case studies" style={{ marginTop: '2rem' }}>
+          {CASE_STUDIES.map((study, idx) => (
             <button
               key={study.id}
               type="button"
               role="tab"
-              aria-selected={active.id === study.id}
-              className={`case-study-tab ${active.id === study.id ? 'active' : ''}`}
-              onClick={() => setActiveId(study.id)}
+              aria-selected={activeIdx === idx}
+              className={`case-study-tab ${activeIdx === idx ? 'active' : ''}`}
+              onClick={() => setActiveIdx(idx)}
             >
               {study.label}
             </button>
