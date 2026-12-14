@@ -311,9 +311,22 @@ export default function App() {
     return () => observer.disconnect();
   }, []);
 
+  const [inFooter, setInFooter] = useState(false);
+
+  useEffect(() => {
+    const footer = document.querySelector('footer.ssf');
+    if (!footer || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(
+      (entries) => setInFooter(entries.some((e) => e.isIntersecting)),
+      { threshold: 0.12 },
+    );
+    io.observe(footer);
+    return () => io.disconnect();
+  }, []);
+
   return (
     <div id="top">
-      <header className={`di-header${isIsland ? ' is-island' : ''}`}>
+      <header className={`di-header${isIsland ? ' is-island' : ''}${inFooter ? ' is-hidden' : ''}`}>
         <div className="di-inner">
           <a href="#top" className="di-brand" aria-label="Growvity Home">
             <img src="/LOGO/logo-09.webp" alt="Growvity" width="26" height="26" />
