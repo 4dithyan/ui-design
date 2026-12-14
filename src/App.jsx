@@ -3,6 +3,7 @@ import Lenis from 'lenis';
 import HelixRibbonHero from './components/HelixRibbonHero.jsx';
 import RandomLetterSwap from './components/RandomLetterSwap.jsx';
 import ProjectEnquiry from './components/ProjectEnquiry.jsx';
+import CaseStudiesSection from './components/CaseStudiesSection.jsx';
 import { ZoomParallax } from './components/ui/zoom-parallax.tsx';
 
 const PARALLAX_IMAGES = [
@@ -468,6 +469,8 @@ export default function App() {
             </div>
           </div>
         </section>
+
+        <CaseStudiesSection />
 
         <section className="showcase-section" id="showcase">
           <div className="container">
