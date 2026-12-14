@@ -174,7 +174,7 @@ export const stickerSpots = (word: ScriptWord, n: number, seed: number = 0): Spo
 }
 // #endregion
 
-export type StickerKind = "burst" | "smiley" | "heart" | "bubble" | "daisy" | "camera" | "bolt"
+export type StickerKind = "burst" | "smiley" | "heart" | "bubble" | "daisy" | "camera" | "bolt" | "growth"
 
 export type StickerSpec =
   | StickerKind
@@ -268,6 +268,7 @@ const LABELS: Record<StickerKind, string> = {
   daisy: "Daisy sticker",
   camera: "Camera sticker",
   bolt: "Lightning bolt sticker",
+  growth: "Growth chart sticker",
 }
 
 /** How far below the baseline the panel edge cuts the wordmark, in script units. */
@@ -395,7 +396,7 @@ const CSS =
   ".ssf-pop li+li{border-top:1.5px dashed color-mix(in oklab,var(--ssf-ink) 22%,transparent)}" +
   ".ssf-pop b{font-size:11px;font-weight:600;opacity:.6;text-transform:lowercase}" +
   ".ssf-pop strong{font-weight:800;letter-spacing:-.01em}" +
-  "@container (max-width: 760px){.ssf-cols{grid-template-columns:minmax(0,1fr)}.ssf-top{padding-bottom:24px}.ssf-stage{width:min(165%,calc(var(--ssf-wmh) * var(--ssf-ar)));max-width:none;margin-left:-6%}}" +
+  "@container (max-width: 760px){.ssf{min-height:auto !important}.ssf-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px;padding:22px 14px 16px}.ssf-col:last-child:nth-child(odd){grid-column:1 / -1}.ssf-tag{margin-bottom:8px;font-size:11px}.ssf-big{font-size:15px;line-height:1.25}.ssf-map{margin-top:10px;font-size:13px}.ssf-socials{margin-top:12px}.ssf-top{padding:12px 12px 14px}.ssf-stage{width:100%;margin-left:0;padding:0 8px}.ssf-st{width:max(13cqw,38px) !important}.ssf-credits{position:static;align-self:flex-end;margin:8px 14px 14px}}" +
   "@keyframes ssf-rewrite{0%{stroke-dashoffset:var(--l,120px)}100%{stroke-dashoffset:0}}" +
   "@keyframes ssf-popin{from{opacity:0;transform:translateY(10px) scale(.7) rotate(4deg)}}" +
   // the storyboard: everything above is the finished state; motion only adds the way in
@@ -551,6 +552,20 @@ const stickerArt = (kind: StickerKind, text?: string): { shape: React.ReactNode;
             <circle cx="55" cy="65" r="4" fill="#fff" />
             <rect x="86" y="46" width="12" height="7" rx="3" fill="#ffd23f" />
             <path d="M22 50H30" stroke="#fff" strokeWidth="4" strokeLinecap="round" opacity=".5" />
+          </>
+        ),
+      }
+    case "growth":
+      return {
+        shape: <rect x="14" y="14" width="92" height="92" rx="24" />,
+        art: (
+          <>
+            <rect x="14" y="14" width="92" height="92" rx="24" fill="#5eb2f2" />
+            <path d="M30 82L50 60L66 70L90 38" fill="none" stroke="#002846" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M72 38H90V56" fill="none" stroke="#002846" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
+            <circle cx="30" cy="82" r="4" fill="#fff" />
+            <circle cx="50" cy="60" r="4" fill="#fff" />
+            <circle cx="66" cy="70" r="4" fill="#fff" />
           </>
         ),
       }

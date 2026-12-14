@@ -697,10 +697,10 @@ export default function App() {
         officeLabel="growvity"
         address={['seo & organic growth', 'high-speed websites', 'scalable growth systems']}
         mapLabel="Start a project"
-        mapHref="#enquiry"
+        mapHref="#contact"
         contactLabel="contact"
-        email="hello@growvity.agency"
-        note="*direct project enquiries & support (WhatsApp: +91 62356 03789)"
+        email="growvityinfo@gmail.com"
+        note=""
         socials={[
           { kind: 'instagram', href: '#', label: 'Instagram' },
           {
@@ -713,9 +713,9 @@ export default function App() {
           { kind: 'burst', text: 'seo', label: 'SEO growth sticker' },
           { kind: 'bolt', label: 'Speed & Core Web Vitals sticker' },
           { kind: 'bubble', text: 'grow!', label: 'Growvity sticker' },
+          { kind: 'growth', label: 'Analytics & growth sticker' },
           { kind: 'burst', text: 'roi', label: 'ROI sticker' },
-          { kind: 'camera', label: 'Brand & UI/UX sticker' },
-          { kind: 'heart', label: 'Client love sticker' },
+          { kind: 'bubble', text: 'web', label: 'Web design & dev sticker' },
         ]}
         credits={[
           { role: 'agency', name: 'Growvity Digital Agency' },
