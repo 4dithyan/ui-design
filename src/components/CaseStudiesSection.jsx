@@ -113,7 +113,7 @@ export default function CaseStudiesSection() {
   return (
     <section className="case-studies-section" id="case-studies" aria-labelledby="case-studies-title">
       <div className="container">
-        <div className="section-header" style={{ marginBottom: '1rem' }}>
+        <div className="section-header">
           <h2 className="section-title" id="case-studies-title">
             Real campaign numbers, explained simply.
           </h2>
