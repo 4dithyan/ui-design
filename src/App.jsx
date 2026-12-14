@@ -701,6 +701,22 @@ export default function App() {
         contactLabel="contact"
         email="hello@growvity.agency"
         note="*direct project enquiries & support (WhatsApp: +91 62356 03789)"
+        socials={[
+          { kind: 'instagram', href: '#', label: 'Instagram' },
+          {
+            kind: 'whatsapp',
+            href: 'https://wa.me/916235603789?text=Hi%20Growvity%20Team%2C%20I%20visited%20your%20website%20and%20would%20like%20to%20discuss%20a%20project%20enquiry.',
+            label: 'WhatsApp',
+          },
+        ]}
+        stickers={[
+          { kind: 'burst', text: 'seo', label: 'SEO growth sticker' },
+          { kind: 'bolt', label: 'Speed & Core Web Vitals sticker' },
+          { kind: 'bubble', text: 'grow!', label: 'Growvity sticker' },
+          { kind: 'burst', text: 'roi', label: 'ROI sticker' },
+          { kind: 'camera', label: 'Brand & UI/UX sticker' },
+          { kind: 'heart', label: 'Client love sticker' },
+        ]}
         credits={[
           { role: 'agency', name: 'Growvity Digital Agency' },
           { role: 'copyright', name: `© ${new Date().getFullYear()} All rights reserved` },

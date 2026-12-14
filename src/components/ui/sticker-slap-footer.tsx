@@ -194,7 +194,7 @@ export type StickerSpec =
       rotate?: number
     }
 
-export type SocialKind = "linkedin" | "instagram" | "tiktok" | "x" | "youtube" | "dribbble"
+export type SocialKind = "linkedin" | "instagram" | "tiktok" | "x" | "youtube" | "dribbble" | "whatsapp"
 export type Social = { kind: SocialKind; href: string; label?: string }
 export type Job = { title: string; href?: string }
 export type Credit = { role: string; name: string }
@@ -305,6 +305,12 @@ const ICONS: Record<SocialKind, React.ReactNode> = {
     <>
       <circle cx="12" cy="12" r="8.5" />
       <path d="M7.4 4.9C11 9 13.6 14 15 20.2M3.6 10.6C9 11 14 9.6 18 6.2M5.6 17.6C8.6 14 13 12.6 20.4 13.4" />
+    </>
+  ),
+  whatsapp: (
+    <>
+      <path d="M12 3.2A8.8 8.8 0 0 0 4.4 16.4L3.3 20.7L7.7 19.6A8.8 8.8 0 1 0 12 3.2Z" />
+      <path d="M9.1 8.4C9.5 8 9.9 8.2 10.1 8.7L10.7 10C10.9 10.4 10.7 10.8 10.3 11.1C11 12.3 11.8 13.1 13 13.8C13.3 13.4 13.7 13.2 14.1 13.4L15.4 14C15.9 14.2 16.1 14.6 15.7 15C15.1 15.9 14.1 16.2 13 15.8C10.5 14.8 9 13.3 8 10.8C7.6 9.7 7.9 8.7 9.1 8.4Z" />
     </>
   ),
 }
