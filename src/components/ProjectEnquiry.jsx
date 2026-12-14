@@ -119,10 +119,6 @@ export default function ProjectEnquiry() {
   function updateAnswer(group, id, key, value) {
     setAnswers((current) => ({ ...current, [group]: { ...current[group], [id]: value } }));
     clearError(key);
-    const q = step.questions?.find((item) => item.id === id);
-    if (q?.options && stepIndex < steps.length - 1) {
-      setTimeout(() => goTo(stepIndex + 1), 320);
-    }
   }
 
   function goTo(index) {

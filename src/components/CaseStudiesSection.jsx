@@ -76,10 +76,12 @@ export default function CaseStudiesSection() {
       }
       const el = splitRef.current;
       if (el) {
+        const offset = window.innerWidth <= 760 ? -72 : -92;
         if (lenis) {
-          lenis.scrollTo(el, { offset: -92, duration: 0.7 });
+          lenis.scrollTo(el, { offset, duration: 0.7 });
         } else {
-          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          const top = el.getBoundingClientRect().top + window.scrollY + offset;
+          window.scrollTo({ top, behavior: 'smooth' });
         }
       }
     } else if (savedScrollY.current !== null) {

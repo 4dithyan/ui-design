@@ -6,7 +6,8 @@
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
   width: 100%;
-  height: clamp(420px, 68svh, 535px);
+  min-height: 420px;
+  height: auto;
   margin-inline: auto;
   color: var(--navy);
 }
@@ -61,7 +62,7 @@
   flex: 1;
   min-height: 0;
   padding: 4px 8px 4px 4px;
-  overflow-y: auto;
+  overflow-y: visible;
   animation: enquiry-enter 220ms var(--ease-out) both;
 }
 
