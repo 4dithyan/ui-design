@@ -396,7 +396,8 @@ const CSS =
   ".ssf-pop li+li{border-top:1.5px dashed color-mix(in oklab,var(--ssf-ink) 22%,transparent)}" +
   ".ssf-pop b{font-size:11px;font-weight:600;opacity:.6;text-transform:lowercase}" +
   ".ssf-pop strong{font-weight:800;letter-spacing:-.01em}" +
-  "@container (max-width: 760px){.ssf{min-height:auto !important}.ssf-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px;padding:22px 14px 16px}.ssf-col:last-child:nth-child(odd){grid-column:1 / -1}.ssf-tag{margin-bottom:8px;font-size:11px}.ssf-big{font-size:15px;line-height:1.25}.ssf-map{margin-top:10px;font-size:13px}.ssf-socials{margin-top:12px}.ssf-top{padding:12px 12px 14px}.ssf-stage{width:100%;margin-left:0;padding:0 8px}.ssf-st{width:max(13cqw,38px) !important}.ssf-credits{position:static;align-self:flex-end;margin:8px 14px 14px}}" +
+  "@media (max-width: 760px){.ssf{min-height:auto !important}}" +
+  "@container (max-width: 760px){.ssf-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px;padding:22px 14px 16px}.ssf-col:last-child:nth-child(odd){grid-column:1 / -1}.ssf-tag{margin-bottom:8px;font-size:11px}.ssf-big{font-size:15px;line-height:1.25}.ssf-map{margin-top:10px;font-size:13px}.ssf-socials{margin-top:12px}.ssf-top{padding:12px 12px 14px}.ssf-stage{width:100%;margin-top:24px;margin-left:0;padding:0 8px}.ssf-st{width:max(13cqw,38px) !important}.ssf-credits{position:static;align-self:flex-end;margin:8px 14px 14px}}" +
   "@keyframes ssf-rewrite{0%{stroke-dashoffset:var(--l,120px)}100%{stroke-dashoffset:0}}" +
   "@keyframes ssf-popin{from{opacity:0;transform:translateY(10px) scale(.7) rotate(4deg)}}" +
   // the storyboard: everything above is the finished state; motion only adds the way in
