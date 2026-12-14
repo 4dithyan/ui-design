@@ -1399,6 +1399,29 @@ a {
 /* ==========================================================================
    Promises, Process & FAQ Sections (Mobile-Adaptive)
    ========================================================================== */
+.process-next-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 1.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--navy);
+  font-family: inherit;
+  font-size: var(--type-caption);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s var(--ease-out);
+}
+
+.process-next-btn:hover {
+  border-color: var(--sky);
+  color: var(--navy-deep);
+  transform: translateX(2px);
+}
+
 .process-section,
 .faq-section {
   padding: 96px 0;
@@ -1607,7 +1630,30 @@ a {
 }
 
 @media (max-width: 720px) {
-  .process-section,
+  .process-next-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 1.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--navy);
+  font-family: inherit;
+  font-size: var(--type-caption);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s var(--ease-out);
+}
+
+.process-next-btn:hover {
+  border-color: var(--sky);
+  color: var(--navy-deep);
+  transform: translateX(2px);
+}
+
+.process-section,
   .faq-section {
     padding: 64px 0;
   }
@@ -1650,6 +1696,11 @@ a {
   grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
   gap: clamp(28px, 7vw, 104px);
   align-items: start;
+}
+
+.philosophy-left {
+  position: sticky;
+  top: 110px;
 }
 
 .philosophy-title {
@@ -1821,6 +1872,9 @@ a {
   .philosophy-grid {
     grid-template-columns: 1fr;
     gap: 28px;
+  }
+  .philosophy-left {
+    position: static;
   }
 }
 

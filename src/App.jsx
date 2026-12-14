@@ -549,6 +549,13 @@ export default function App() {
                   <div>
                     <h3 className="process-detail-title">{item.subtitle}</h3>
                     <p className="process-detail-desc">{item.desc}</p>
+                    <button
+                      type="button"
+                      className="process-next-btn"
+                      onClick={() => setActivePhase((idx + 1) % PROCESS_STEPS.length)}
+                    >
+                      Next: {PROCESS_STEPS[(idx + 1) % PROCESS_STEPS.length].step} {PROCESS_STEPS[(idx + 1) % PROCESS_STEPS.length].title} →
+                    </button>
                   </div>
                   <div className="process-detail-deliverables">
                     <h4 className="deliverables-label">What You Receive</h4>
