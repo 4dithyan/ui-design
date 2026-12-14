@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useRef, useEffect } from 'react';
 import CrumpledPaperReveal from './ui/CrumpledPaperReveal.tsx';
 import './case-studies.css';
 
@@ -65,6 +65,33 @@ const CASE_STUDIES = [
 export default function CaseStudiesSection() {
   const [openIdx, setOpenIdx] = useState(-1);
   const [modalOpen, setModalOpen] = useState(false);
+  const splitRef = useRef(null);
+  const savedScrollY = useRef(null);
+
+  useEffect(() => {
+    const lenis = window.__lenis;
+    if (openIdx >= 0) {
+      if (savedScrollY.current === null) {
+        savedScrollY.current = window.scrollY;
+      }
+      const el = splitRef.current;
+      if (el) {
+        if (lenis) {
+          lenis.scrollTo(el, { offset: -92, duration: 0.7 });
+        } else {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    } else if (savedScrollY.current !== null) {
+      const restoreY = savedScrollY.current;
+      savedScrollY.current = null;
+      if (lenis) {
+        lenis.scrollTo(restoreY, { duration: 0.65 });
+      } else {
+        window.scrollTo({ top: restoreY, behavior: 'smooth' });
+      }
+    }
+  }, [openIdx]);
 
   const sheets = useMemo(
     () =>
@@ -96,7 +123,7 @@ export default function CaseStudiesSection() {
           </p>
         </div>
 
-        <div className={`case-studies-split ${isOpen ? 'is-open' : ''}`}>
+        <div ref={splitRef} className={`case-studies-split ${isOpen ? 'is-open' : ''}`}>
           <div className="case-studies-stage-wrap">
             {!isOpen && (
               <div className="case-studies-doodle" aria-hidden="true">

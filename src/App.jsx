@@ -236,6 +236,7 @@ export default function App() {
       smoothWheel: true,
       syncTouch: false,
     });
+    window.__lenis = lenis;
     let rafId = 0;
     const raf = (time) => {
       lenis.raf(time);

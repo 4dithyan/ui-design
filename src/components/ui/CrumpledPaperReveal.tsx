@@ -76,9 +76,9 @@ export function layoutStage(W: number, H: number, n: number, aspect: number): St
     const c = i - r * cols
     balls.push({ x: W / 2 + (c - (inRow - 1) / 2) * cellW, y: H / 2 + (r - (rows - 1) / 2) * rowH })
   }
-  let sh = Math.min(H - 2 * m, compact ? H * 0.88 : Math.max(H * 0.82, 320), 640)
+  let sh = Math.min(H - 2 * m, compact ? H * 0.88 : Math.max(H * 0.9, 340), 640)
   let sw = sh * aspect
-  const maxOpenW = compact ? W - 2 * m : W * 0.45
+  const maxOpenW = compact ? W - 2 * m : W * 0.49
   if (sw > maxOpenW) {
     sw = maxOpenW
     sh = sw / aspect
