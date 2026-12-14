@@ -1022,7 +1022,7 @@ export default function StickerSlapFooter({
         )}
 
         <div className="ssf-stage">
-          <div className="ssf-stage-in" ref={stageRef} style={{ marginBottom: round(-((vbH - cutH) / vbW) * 100) + "%" }}>
+          <div className="ssf-stage-in" ref={stageRef} style={{ marginBottom: "-6%" }}>
             <button type="button" className="ssf-wm-btn" onClick={replay} aria-label={"Write " + wordmark + " again"}>
               <svg key={run} className="ssf-wm" viewBox={[vbX, vbY, vbW, vbH].map(round).join(" ")} aria-hidden="true" focusable="false">
                 <g transform={"skewX(-9)"}>
