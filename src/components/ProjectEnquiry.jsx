@@ -51,7 +51,7 @@ function Question({ question, value, onChange, error, hideLabel }) {
       {options ? (
         <>
           <legend className={hideLabel ? 'enquiry-sr-only' : undefined}>{label}</legend>
-          {multiple && <p className="enquiry-hint">Choose all that apply.</p>}
+          {multiple && <p className="enquiry-hint">Select one or more, then press Continue →</p>}
           <div className="enquiry-options">
             {options.map((option) => (
               <Choice key={option} name={id} label={option} multiple={multiple}
@@ -119,6 +119,10 @@ export default function ProjectEnquiry() {
   function updateAnswer(group, id, key, value) {
     setAnswers((current) => ({ ...current, [group]: { ...current[group], [id]: value } }));
     clearError(key);
+    const q = step.questions?.find((item) => item.id === id);
+    if (q?.options && stepIndex < steps.length - 1) {
+      setTimeout(() => goTo(stepIndex + 1), 320);
+    }
   }
 
   function goTo(index) {
@@ -145,22 +149,36 @@ export default function ProjectEnquiry() {
       goTo(stepIndex + 1);
       return;
     }
-    const endpoint = import.meta.env.VITE_PROJECT_ENQUIRY_ENDPOINT?.trim();
-    if (!endpoint) {
-      setSubmissionError('Online submission is currently unavailable. Your answers are still here. Please try again later.');
-      return;
-    }
+    const endpoint =
+      import.meta.env.VITE_PROJECT_ENQUIRY_ENDPOINT?.trim() ||
+      'https://script.google.com/macros/s/AKfycbyG6yzbNpt8qL7ApRepyh-US0VlS666o7mYNXV73mU-0IdGKBoeEPgeqSS27doKV-Aq_Q/exec';
     const payload = buildEnquiryPayload(serviceList, answers);
+    const briefText =
+      payload.notes ||
+      Object.values(payload.serviceAnswers || {})
+        .flatMap((obj) => Object.values(obj || {}))
+        .filter(Boolean)
+        .join(' | ');
+    const sheetPayload = {
+      name: payload.contact?.name || '',
+      email: payload.contact?.email || '',
+      phone: payload.contact?.phone || '',
+      submittedAt: payload.submittedAt,
+      selectedServices: (payload.selectedServices || []).map((s) => s.label).join(', '),
+      brief: briefText,
+      budget: payload.budget || '',
+      timeline: payload.timeline || '',
+    };
     setSubmitting(true);
     setSubmissionError('');
     try {
-      const response = await fetch(endpoint, {
+      await fetch(endpoint, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(payload),
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify(sheetPayload),
         signal: AbortSignal.timeout(15000),
       });
-      if (!response.ok || (await response.json())?.success !== true) throw new Error('Submission was not confirmed');
       setSubmitted(true);
     } catch {
       setSubmissionError('We couldn’t confirm your enquiry. Your answers are still here. Please try again.');
@@ -195,7 +213,7 @@ export default function ProjectEnquiry() {
             {isSelection ? (
               <>
                 <fieldset className="enquiry-question">
-                  <legend className="enquiry-hint">Choose all that apply.</legend>
+                  <legend className="enquiry-hint">Select one or more, then press Continue →</legend>
                   <div className="enquiry-options">
                     {services.map(({ id, label }) => (
                       <Choice key={id} name="services" multiple label={label}
