@@ -312,7 +312,7 @@ export default function App() {
       <header className={`di-header${isIsland ? ' is-island' : ''}`}>
         <div className="di-inner">
           <a href="#top" className="di-brand" aria-label="Growvity Home">
-            <img src="/LOGO/logo-09.png" alt="Growvity" width="26" height="26" />
+            <img src="/LOGO/logo-09.webp" alt="Growvity" width="26" height="26" />
             <span>growvity</span>
           </a>
 
@@ -350,7 +350,7 @@ export default function App() {
         >
           <div className="di-inner" style={{ pointerEvents: 'none' }}>
             <span className="di-brand" style={{ color: '#f8fbfe' }}>
-              <img src="/LOGO/logo-09.png" alt="" width="26" height="26" />
+              <img src="/LOGO/logo-09.webp" alt="" width="26" height="26" />
               <span>growvity</span>
             </span>
             <nav className="di-nav">
@@ -374,7 +374,7 @@ export default function App() {
         brand="growvity"
         greeting="Grow Your"
         name="Brand."
-        portrait="/LOGO/logo-09.png"
+        portrait="/LOGO/logo-09.webp"
         portraitAlt="Growvity Logo"
         count="( 06 services )"
         bio="A modern digital agency helping brands grow through SEO, custom website building, and smart digital solutions."
@@ -611,7 +611,7 @@ export default function App() {
       <footer className="site-footer">
         <div className="container footer-inner">
           <div className="footer-brand">
-            <img src="/LOGO/logo-01.png" alt="Growvity" className="footer-logo" height="44" />
+            <img src="/LOGO/logo-01.webp" alt="Growvity" className="footer-logo" height="44" />
             <p>Modern digital agency crafting SEO, high-speed websites, and scalable growth systems.</p>
           </div>
           <div className="footer-links">

@@ -153,7 +153,7 @@ export default function HelixRibbonHero({
   screens = 5,
   greeting = 'Grow Your',
   name = 'Brand.',
-  portrait = '/LOGO/logo-09.png',
+  portrait = '/LOGO/logo-09.webp',
   portraitAlt = 'Growvity Logo',
   projects = DEFAULT_PROJECTS,
   brand = 'growvity',
@@ -1321,7 +1321,7 @@ export default function HelixRibbonHero({
         {showNav && (
           <nav className="hrh-nav hrh-fade" aria-label="Main">
             <a href="#top" className="hrh-brand">
-              <img src="/LOGO/logo-09.png" alt="" width="24" height="24" />
+              <img src="/LOGO/logo-09.webp" alt="" width="24" height="24" />
               <span>{brand}</span>
             </a>
             <div className="hrh-links">
