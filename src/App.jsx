@@ -5,6 +5,7 @@ import RandomLetterSwap from './components/RandomLetterSwap.jsx';
 import ProjectEnquiry from './components/ProjectEnquiry.jsx';
 import CaseStudiesSection from './components/CaseStudiesSection.jsx';
 import { ZoomParallax } from './components/ui/zoom-parallax.tsx';
+import StickerSlapFooter from './components/ui/sticker-slap-footer.tsx';
 
 const PARALLAX_IMAGES = [
   {
@@ -678,54 +679,39 @@ export default function App() {
         </section>
       </main>
 
-      <footer className="site-footer">
-        <div className="container footer-grid">
-          <div className="footer-brand">
-            <img src="/LOGO/logo-01.webp" alt="Growvity" className="footer-logo" height="44" />
-            <p>Modern digital agency crafting SEO, high-speed websites, and scalable growth systems.</p>
-          </div>
-
-          <div className="footer-col">
-            <h4 className="footer-col-title">Explore</h4>
-            <div className="footer-col-links">
-              <a href="#top">Home</a>
-              <a href="#services">Services</a>
-              <a href="#results">Results</a>
-              <a href="#case-studies">Reports</a>
-              <a href="#process">Process</a>
-              <a href="#faq">FAQ</a>
-            </div>
-          </div>
-
-          <div className="footer-col">
-            <h4 className="footer-col-title">Legal</h4>
-            <div className="footer-col-links">
-              <button type="button" className="footer-text-btn" onClick={() => setPolicyModal('privacy')}>
-                Privacy Policy
-              </button>
-              <button type="button" className="footer-text-btn" onClick={() => setPolicyModal('terms')}>
-                Terms of Service
-              </button>
-            </div>
-          </div>
-
-          <div className="footer-col">
-            <h4 className="footer-col-title">WhatsApp Support</h4>
-            <p className="footer-wa-note">Direct project enquiries &amp; support (WhatsApp only)</p>
-            <a
-              href="https://wa.me/916235603789?text=Hi%20Growvity%20Team%2C%20I%20visited%20your%20website%20and%20would%20like%20to%20discuss%20a%20project%20enquiry."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="footer-wa-btn"
-            >
-              Chat on WhatsApp · +91 62356 03789
-            </a>
-          </div>
-        </div>
-        <div className="container footer-bottom">
-          <span>&copy; {new Date().getFullYear()} Growvity Digital Agency. All rights reserved.</span>
-        </div>
-      </footer>
+      <StickerSlapFooter
+        wordmark="growvity"
+        homeHref="#top"
+        navLabel="work"
+        navHref="#case-studies"
+        chatHref="https://wa.me/916235603789?text=Hi%20Growvity%20Team%2C%20I%20visited%20your%20website%20and%20would%20like%20to%20discuss%20a%20project%20enquiry."
+        chatLabel="chat on whatsapp"
+        jobsLabel="explore"
+        jobs={[
+          { title: 'services', href: '#services' },
+          { title: 'results', href: '#results' },
+          { title: 'reports', href: '#case-studies' },
+          { title: 'process', href: '#process' },
+          { title: 'faq', href: '#faq' },
+        ]}
+        officeLabel="growvity"
+        address={['seo & organic growth', 'high-speed websites', 'scalable growth systems']}
+        mapLabel="Start a project"
+        mapHref="#enquiry"
+        contactLabel="contact"
+        email="hello@growvity.agency"
+        note="*direct project enquiries & support (WhatsApp: +91 62356 03789)"
+        credits={[
+          { role: 'agency', name: 'Growvity Digital Agency' },
+          { role: 'copyright', name: `© ${new Date().getFullYear()} All rights reserved` },
+        ]}
+        paper="#f8fbfe"
+        panel="#002846"
+        ink="#002846"
+        cream="#f8fbfe"
+        accent="#5eb2f2"
+        fontSans="'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif"
+      />
 
       {policyModal && (
         <div
