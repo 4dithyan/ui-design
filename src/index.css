@@ -1728,7 +1728,7 @@ a {
   align-items: start;
 }
 
-.philosophy-left {
+.philosophy-grid > div:first-child {
   position: sticky;
   top: 110px;
 }
@@ -1907,7 +1907,7 @@ a {
     grid-template-columns: 1fr;
     gap: 28px;
   }
-  .philosophy-left {
+  .philosophy-grid > div:first-child {
     position: static;
   }
 }
