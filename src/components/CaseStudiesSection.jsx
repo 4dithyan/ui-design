@@ -63,7 +63,7 @@ const CASE_STUDIES = [
 ];
 
 export default function CaseStudiesSection() {
-  const [activeIdx, setActiveIdx] = useState(0);
+  const [openIdx, setOpenIdx] = useState(-1);
   const [modalOpen, setModalOpen] = useState(false);
 
   const sheets = useMemo(
@@ -80,105 +80,90 @@ export default function CaseStudiesSection() {
     [],
   );
 
-  const active = CASE_STUDIES[activeIdx] || CASE_STUDIES[0];
+  const isOpen = openIdx >= 0;
+  const active = CASE_STUDIES[isOpen ? openIdx : 0];
 
   return (
     <section className="case-studies-section" id="case-studies" aria-labelledby="case-studies-title">
       <div className="container">
-        <div className="section-header">
-          <span className="section-eyebrow">Verified Performance Reports</span>
+        <div className="section-header" style={{ marginBottom: '1rem' }}>
           <h2 className="section-title" id="case-studies-title">
             Real campaign numbers, explained simply.
           </h2>
           <p className="section-desc">
-            Hover or tap any crumpled report below to smooth it out in 3D, or switch tabs to read
-            what each campaign was built to do and what the numbers mean.
+            Hover or tap any crumpled report below to smooth it out on the left and read what the
+            numbers mean for the business.
           </p>
         </div>
 
-        <CrumpledPaperReveal
-          sheets={sheets}
-          height="clamp(360px, 52vh, 520px)"
-          hint="Hover a report to smooth it out · click to keep it open"
-          onOpenChange={(idx) => {
-            if (idx >= 0) setActiveIdx(idx);
-          }}
-        />
+        <div className={`case-studies-split ${isOpen ? 'is-open' : ''}`}>
+          <div className="case-studies-stage-wrap">
+            {!isOpen && (
+              <div className="case-studies-doodle" aria-hidden="true">
+                <svg width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M8 10 C 18 8, 26 14, 24 28" />
+                  <path d="M18 24 L 24 30 L 30 23" />
+                </svg>
+                <span>Tap any crumpled report to unroll it</span>
+              </div>
+            )}
+            <CrumpledPaperReveal
+              sheets={sheets}
+              height="clamp(360px, 48vh, 450px)"
+              hint={false}
+              onOpenChange={(idx) => setOpenIdx(idx)}
+            />
+          </div>
 
-        <div className="case-studies-tabs" role="tablist" aria-label="Campaign case studies" style={{ marginTop: '2rem' }}>
-          {CASE_STUDIES.map((study, idx) => (
-            <button
-              key={study.id}
-              type="button"
-              role="tab"
-              aria-selected={activeIdx === idx}
-              className={`case-study-tab ${activeIdx === idx ? 'active' : ''}`}
-              onClick={() => setActiveIdx(idx)}
-            >
-              {study.label}
-            </button>
-          ))}
-        </div>
+          {isOpen && (
+            <div className="case-studies-detail-panel" data-cpr-sheet="" role="region" aria-live="polite">
+              <button
+                type="button"
+                className="case-studies-back-btn"
+                onClick={() => setOpenIdx(-1)}
+              >
+                ← Back to all reports
+              </button>
 
-        <div className="case-study-layout" role="tabpanel">
-          <div>
-            <div className="case-study-meta">
-              <span className="case-study-badge">{active.badge}</span>
-              <span className="case-study-objective">· {active.objective}</span>
-            </div>
+              <div className="case-study-meta">
+                <span className="case-study-badge">{active.badge}</span>
+                <span className="case-study-objective">· {active.objective}</span>
+              </div>
 
-            <h3 className="case-study-heading">{active.title}</h3>
-            <p className="case-study-purpose">{active.purpose}</p>
+              <h3 className="case-study-heading">{active.title}</h3>
+              <p className="case-study-purpose">{active.purpose}</p>
 
-            <div className="case-study-plain">
-              <div className="case-study-plain-label">What these results mean</div>
-              <p className="case-study-plain-text">{active.plainEnglish}</p>
-            </div>
+              <div className="case-study-plain">
+                <div className="case-study-plain-label">What these results mean</div>
+                <p className="case-study-plain-text">{active.plainEnglish}</p>
+              </div>
 
-            <div className="case-study-metrics">
-              {active.metrics.map((m) => (
-                <div key={m.label}>
-                  <div className="case-study-metric-label">{m.label}</div>
-                  <div className={`case-study-metric-value ${m.highlight ? 'highlight' : ''}`}>
-                    {m.value}
+              <div className="case-study-metrics">
+                {active.metrics.map((m) => (
+                  <div key={m.label}>
+                    <div className="case-study-metric-label">{m.label}</div>
+                    <div className={`case-study-metric-value ${m.highlight ? 'highlight' : ''}`}>
+                      {m.value}
+                    </div>
+                    <div className="case-study-metric-note">{m.note}</div>
                   </div>
-                  <div className="case-study-metric-note">{m.note}</div>
-                </div>
-              ))}
+                ))}
+              </div>
+
+              <div style={{ marginTop: '1.5rem', display: 'flex', alignItems: 'center', gap: '1.25rem', flexWrap: 'wrap' }}>
+                <button
+                  type="button"
+                  className="case-study-proof-btn"
+                  onClick={() => setModalOpen(true)}
+                >
+                  View Full Anonymized Report
+                </button>
+                <span className="case-study-confidential">
+                  Client names redacted for confidentiality.
+                </span>
+              </div>
             </div>
-          </div>
-
-          <div className="case-study-proof">
-            <div className="case-study-proof-header">
-              <h4 className="case-study-proof-title">Campaign Performance Proof</h4>
-              <span className="case-study-proof-tag">Meta Ads Manager</span>
-            </div>
-
-            <div
-              className="case-study-proof-thumb"
-              onClick={() => setModalOpen(true)}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') setModalOpen(true);
-              }}
-              aria-label="Open full-size anonymized Meta Ads report"
-            >
-              <img src={active.image} alt={active.imageAlt} loading="lazy" />
-            </div>
-
-            <button
-              type="button"
-              className="case-study-proof-btn"
-              onClick={() => setModalOpen(true)}
-            >
-              View Full Anonymized Report
-            </button>
-
-            <p className="case-study-confidential">
-              Client names and campaign identifiers are redacted to protect client confidentiality.
-            </p>
-          </div>
+          )}
         </div>
       </div>
 

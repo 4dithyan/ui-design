@@ -76,16 +76,17 @@ export function layoutStage(W: number, H: number, n: number, aspect: number): St
     const c = i - r * cols
     balls.push({ x: W / 2 + (c - (inRow - 1) / 2) * cellW, y: H / 2 + (r - (rows - 1) / 2) * rowH })
   }
-  let sh = Math.min(H - 2 * m, compact ? H * 0.86 : Math.max(H * 0.74, 300), 640)
+  let sh = Math.min(H - 2 * m, compact ? H * 0.88 : Math.max(H * 0.82, 320), 640)
   let sw = sh * aspect
-  if (sw > W - 2 * m) {
-    sw = W - 2 * m
+  const maxOpenW = compact ? W - 2 * m : W * 0.45
+  if (sw > maxOpenW) {
+    sw = maxOpenW
     sh = sw / aspect
   }
-  const open = balls.map((b) =>
+  const open = balls.map(() =>
     compact
       ? { x: W / 2, y: H / 2 }
-      : { x: clamp(b.x, m + sw / 2, W - m - sw / 2), y: clamp(b.y, m + sh / 2, H - m - sh / 2) },
+      : { x: m + sw / 2, y: H / 2 },
   )
   return { compact, ball, balls, sheet: { w: sw, h: sh }, open }
 }
@@ -94,9 +95,9 @@ function clamp(v: number, a: number, b: number) {
   return v < a ? a : v > b ? b : v
 }
 
-const ASPECT = 0.8
-const CW = 1120
-const CH = 1400
+const ASPECT = 1.35
+const CW = 1400
+const CH = 1040
 
 function mulberry(seed: number) {
   let s = seed >>> 0
@@ -186,11 +187,11 @@ function wrap(ctx: CanvasRenderingContext2D, text: string, maxW: number) {
 
 function paintPhoto(ctx: CanvasRenderingContext2D, s: PhotoSheet, seed: number, img: HTMLImageElement | null) {
   paperBase(ctx, s.paper ?? "#ffffff", seed, 0.45)
-  const m = 60
+  const m = 28
   const ix = m
   const iy = m
   const iw = CW - m * 2
-  const ih = CH - m - 250
+  const ih = CH - m - 165
   ctx.save()
   if (img && img.naturalWidth) {
     const sc = Math.min(iw / img.naturalWidth, ih / img.naturalHeight)
@@ -593,7 +594,7 @@ function createEngine(
       vertexShader: SHEET_VERT,
       fragmentShader: SHEET_FRAG,
       side: THREE.DoubleSide,
-      transparent: reduced,
+      transparent: true,
     })
     const mesh = new THREE.Mesh(crumpleGeometry(seed), mat)
     mesh.frustumCulled = false
@@ -638,6 +639,7 @@ function createEngine(
   let H = 1
   let raf = 0
   let running = true
+  let activeTarget = -1
   const start = performance.now()
 
   const frame = () => {
@@ -669,9 +671,10 @@ function createEngine(
         (rest.rz + s.drop * 2.6 * rest.side) * (1 - e) + rest.fz * e,
       )
       uniforms.uT.value = reduced ? 0 : e
-      uniforms.uAlpha.value = reduced ? 1 - s.fade : 1
+      const hiddenOther = activeTarget >= 0 && i !== activeTarget
+      uniforms.uAlpha.value = hiddenOther ? 0 : (reduced ? 1 - s.fade : 1)
       uniforms.uCam.value.copy(camera.position)
-      mesh.visible = s.shown && uniforms.uAlpha.value > 0.002
+      mesh.visible = !hiddenOther && s.shown && uniforms.uAlpha.value > 0.002
 
       const D = lay.ball
       const k = reduced ? 0 : e * e * (3 - 2 * e)
@@ -685,9 +688,9 @@ function createEngine(
       su.uA.value.set(D * 0.12 + (6 - D * 0.12) * k + air * 70, -(D * 0.17 + (14 - D * 0.17) * k) - air * 90, D * 0.3 + (28 - D * 0.3) * k + air * 120, (0.22 - 0.05 * k) * (1 - Math.min(0.85, air * 1.4)))
       const ext = Math.max(hw, hh) * 2 + 400
       su.uSize.value.set(ext, ext)
-      su.uAlpha.value = s.shown ? 1 : 0
+      su.uAlpha.value = !hiddenOther && s.shown ? 1 : 0
       it.shadow.position.set(mesh.position.x, mesh.position.y, 0)
-      it.shadow.visible = s.shown
+      it.shadow.visible = !hiddenOther && s.shown
       if (s.t > topT) {
         topT = s.t
         top = i
@@ -723,6 +726,7 @@ function createEngine(
 
   return {
     target(i) {
+      activeTarget = i
       items.forEach((it, j) => {
         const to = j === i ? 1 : 0
         if (reduced) {
@@ -991,22 +995,10 @@ export function CrumpledPaperReveal({
                 height: rect.h,
                 zIndex: isOpen ? 20 : 10,
               }}
-              onPointerEnter={(e) => {
-                if (e.pointerType === "mouse" && !pinnedRef.current) show(i)
-              }}
-              onPointerLeave={(e) => {
-                if (e.pointerType === "mouse" && !pinnedRef.current && open === i) setOpen(-1)
-              }}
               onPointerMove={(e) => {
                 if (e.pointerType !== "mouse" || open !== i) return
                 const r = e.currentTarget.getBoundingClientRect()
                 engineRef.current?.tilt(i, ((e.clientX - r.left) / r.width) * 2 - 1, ((e.clientY - r.top) / r.height) * 2 - 1)
-              }}
-              onFocus={() => {
-                if (!pinnedRef.current) show(i)
-              }}
-              onBlur={() => {
-                if (!pinnedRef.current) setOpen((v) => (v === i ? -1 : v))
               }}
               onClick={() => {
                 if (open === i && pinnedRef.current) {
