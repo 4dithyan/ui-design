@@ -229,6 +229,7 @@ export default function App() {
   const [isIsland, setIsIsland] = useState(false);
   const [openFaq, setOpenFaq] = useState(-1);
   const [activePhase, setActivePhase] = useState(0);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   useEffect(() => {
     const lenis = new Lenis({
@@ -330,6 +331,14 @@ export default function App() {
               <RandomLetterSwap label="Reports" staggerDuration={0.025} />
             </a>
             <span className="di-sep" aria-hidden="true">/</span>
+            <a href="#process" className="di-link">
+              <RandomLetterSwap label="Process" staggerDuration={0.025} />
+            </a>
+            <span className="di-sep" aria-hidden="true">/</span>
+            <a href="#faq" className="di-link">
+              <RandomLetterSwap label="FAQ" staggerDuration={0.025} />
+            </a>
+            <span className="di-sep" aria-hidden="true">/</span>
             <a href="#contact" className="di-link">
               <RandomLetterSwap label="Contact" staggerDuration={0.025} />
             </a>
@@ -338,8 +347,55 @@ export default function App() {
           <a href="#contact" className="di-cta">
             Let&apos;s Talk
           </a>
+
+          <button
+            type="button"
+            className="di-hamburger"
+            aria-label={mobileNavOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileNavOpen}
+            onClick={() => setMobileNavOpen((v) => !v)}
+          >
+            <span />
+            <span />
+            <span />
+          </button>
         </div>
       </header>
+
+      {mobileNavOpen && (
+        <div
+          className="mobile-drawer-backdrop"
+          onClick={() => setMobileNavOpen(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile Navigation"
+        >
+          <nav className="mobile-drawer" onClick={(e) => e.stopPropagation()}>
+            <div className="mobile-drawer-top">
+              <span className="mobile-drawer-brand">growvity</span>
+              <button
+                type="button"
+                className="mobile-drawer-close"
+                aria-label="Close menu"
+                onClick={() => setMobileNavOpen(false)}
+              >
+                ✕
+              </button>
+            </div>
+            <div className="mobile-drawer-links">
+              <a href="#top" onClick={() => setMobileNavOpen(false)}>Home</a>
+              <a href="#services" onClick={() => setMobileNavOpen(false)}>Services</a>
+              <a href="#results" onClick={() => setMobileNavOpen(false)}>Results</a>
+              <a href="#case-studies" onClick={() => setMobileNavOpen(false)}>Reports</a>
+              <a href="#process" onClick={() => setMobileNavOpen(false)}>Process</a>
+              <a href="#faq" onClick={() => setMobileNavOpen(false)}>FAQ</a>
+            </div>
+            <a href="#contact" className="mobile-drawer-cta" onClick={() => setMobileNavOpen(false)}>
+              Let&apos;s Talk
+            </a>
+          </nav>
+        </div>
+      )}
 
       {!isIsland && (
         <header
@@ -362,6 +418,12 @@ export default function App() {
               <span className="di-link" style={{ color: '#f8fbfe' }}>Services</span>
               <span className="di-sep" style={{ color: 'rgba(248, 251, 254, 0.45)' }}>/</span>
               <span className="di-link" style={{ color: '#f8fbfe' }}>Results</span>
+              <span className="di-sep" style={{ color: 'rgba(248, 251, 254, 0.45)' }}>/</span>
+              <span className="di-link" style={{ color: '#f8fbfe' }}>Reports</span>
+              <span className="di-sep" style={{ color: 'rgba(248, 251, 254, 0.45)' }}>/</span>
+              <span className="di-link" style={{ color: '#f8fbfe' }}>Process</span>
+              <span className="di-sep" style={{ color: 'rgba(248, 251, 254, 0.45)' }}>/</span>
+              <span className="di-link" style={{ color: '#f8fbfe' }}>FAQ</span>
               <span className="di-sep" style={{ color: 'rgba(248, 251, 254, 0.45)' }}>/</span>
               <span className="di-link" style={{ color: '#f8fbfe' }}>Contact</span>
             </nav>
