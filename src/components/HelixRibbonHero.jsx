@@ -1019,9 +1019,31 @@ export default function HelixRibbonHero({
               <p className="hrh-bio" style={{ color: '#f8fbfe' }}>
                 {bio}
               </p>
-              <span className="hrh-hint" style={{ color: '#f8fbfe' }}>
-                {scrollHint}
-              </span>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '12px', pointerEvents: 'auto' }}>
+                <span className="hrh-hint" style={{ color: '#f8fbfe', pointerEvents: 'none' }}>
+                  {scrollHint}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })}
+                  style={{
+                    padding: '8px 14px',
+                    borderRadius: '9999px',
+                    border: '1px solid rgba(186, 221, 239, 0.35)',
+                    background: 'rgba(0, 40, 70, 0.72)',
+                    color: '#f8fbfe',
+                    fontSize: '12px',
+                    fontWeight: 700,
+                    letterSpacing: '0.03em',
+                    textTransform: 'uppercase',
+                    cursor: 'pointer',
+                    backdropFilter: 'blur(8px)',
+                    WebkitBackdropFilter: 'blur(8px)',
+                  }}
+                >
+                  Skip ↓
+                </button>
+              </div>
             </div>
           </div>
           <svg

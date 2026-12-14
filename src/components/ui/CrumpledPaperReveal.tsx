@@ -890,17 +890,27 @@ export function CrumpledPaperReveal({
         setOpen(-1)
       }
     }
+    let downPos: { x: number; y: number } | null = null
     const onDown = (e: PointerEvent) => {
+      downPos = { x: e.clientX, y: e.clientY }
+    }
+    const onUp = (e: PointerEvent) => {
+      if (!downPos) return
+      const dist = Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y)
+      downPos = null
+      if (dist > 10) return
       const t = e.target as HTMLElement | null
-      if (t && t.closest("[data-cpr-sheet]") && rootRef.current?.contains(t)) return
+      if (t && t.closest("[data-cpr-sheet]")) return
       pinnedRef.current = false
       setOpen(-1)
     }
     window.addEventListener("keydown", onKey)
     window.addEventListener("pointerdown", onDown)
+    window.addEventListener("pointerup", onUp)
     return () => {
       window.removeEventListener("keydown", onKey)
       window.removeEventListener("pointerdown", onDown)
+      window.removeEventListener("pointerup", onUp)
     }
   }, [])
 
